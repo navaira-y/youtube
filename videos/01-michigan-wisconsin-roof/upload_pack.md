@@ -1,26 +1,52 @@
-# Video #01 — Upload Pack
+# YouTube Shorts Upload Pack · Episode #1 (V2 Master Upgrade)
 
-**File:** `videos/01-michigan-wisconsin-roof/final_short.mp4`
-**Format:** 1080×1920 (9:16 Vertical) · 30 FPS · H.264 + 192 kbps AAC · ~54.6s
+**Target Audience:** United States (Tier 1 core: MI, WI, OH, Midwest + national curiosity), Canada, UK, Europe, Australia  
+**Niche:** US States & Hidden Map History (`Education`)  
+**Recommended Channel Name:** **Odd State Out** (`@oddstateout`)  
+**Runtime:** 57.40s (Strictly under 60.0s hard cutoff with full 1.22s clean outro buffer after last word)  
+**Aspect Ratio:** 9:16 (1080×1920 @ 30fps)  
+**Visual Style:** Real Vox / Johnny Harris / RealLifeLore photorealistic physical satellite atlas + Senior Motion Graphics (3D lifted terrain, odometer tickers, magnifying loupe, archival dossier cards, live 0→90% copper counter, 3-state scoreboard)  
+**Audio Style:** Expressive energetic male narrator (`voice-01`), natural breath & dramatic suspense pauses, 3-act auto-ducked documentary score + synced cinematic SFX (whoosh, reticle lock, stamps, comedic drop on "...over Toledo.", Gold Rush chord bloom)  
 
 ---
 
-## Best Title Options (Pick #1)
-1. **Why Michigan owns Wisconsin's entire roof** *(Best — short, pure curiosity, triggers all 3 states)*
-2. **How Ohio accidentally made Michigan rich**
-3. **Why Michigan is split into two pieces**
+## 1. Video Titles (A/B Test)
+- **Title A (Recommended):** Why Michigan Stole Wisconsin’s Roof #Shorts #History
+- **Title B:** The Forgotten War That Broke America’s Map #Shorts #Maps
+- **Title C:** How One Tiny City Made Michigan A Billionaire #Shorts #Documentary
 
-## Description (Keep clean — zero hashtag spam)
-In 1835, Michigan and Ohio nearly went to war over the Toledo Strip. Congress stepped in with a land trade that gave Ohio Toledo and handed Michigan 9,000 square miles of the Upper Peninsula — right on top of Wisconsin.
+---
 
-#ushistory #geography
+## 2. Description
+```
+Next time you look at a map of America, zoom in on Michigan... It’s split in two, and the top half is attached to Wisconsin!
 
-## Pinned Comment (Post this 1 minute after it goes live — sparks a massive US comment war)
-> Be honest — who actually lost hardest here: Ohio or Wisconsin?
+Here’s the wild story of the 1835 Toledo War: how Michigan and Ohio fought over 468 square miles, the only casualty was stabbed by a guy named "Two Stickney", and Congress carved 9,000 square miles off Wisconsin as a peace offering.
 
-## YouTube Studio Settings Checklist
-- **Category:** Education
-- **Video Language:** English (United States)
-- **Audience:** No, it's not made for kids
-- **Altered Content Disclosure:** No *(realistic historical illustrations + cartographic maps, not deepfakes of real events looking like modern footage — or select Yes only if depicting realistic photorealistic events; map explainers do not require it)*
-- **Best Upload Time (from Pakistan):** Schedule for **7:30 PM PKT** (9:30 AM US Eastern Time) or **2:00 AM PKT** (4:00 PM US Eastern Time)
+Michigan thought they were scammed with frozen wasteland—until they struck pure copper worth more than the entire California Gold Rush.
+
+Subscribe to @oddstateout for weird American borders and forgotten map history every single week!
+
+#Shorts #Maps #History #Michigan #Wisconsin #Ohio #Education #Geography #Documentary
+```
+
+---
+
+## 3. Pinned First Comment (Viewer Retention & Discussion Driver)
+```
+Be honest: did Ohio take the biggest L in American history by celebrating over Toledo while Michigan got a copper jackpot? Drop your state below! 👇
+```
+
+---
+
+## 4. Tags
+`toledo war, michigan map, upper peninsula, wisconsin border, weird borders, us history, american maps, geography shorts, odd state out, two stickney, johnny harris style, map documentary, fun history facts, midwest history, viral shorts`
+
+---
+
+## 5. Upload Settings Checklist (Pakistan to US/Tier-1 Viewers)
+1. **Account:** Aged Gmail in dedicated clean Chrome profile (no VPN / no proxy).
+2. **Category:** `Education`.
+3. **Audience:** Not Made for Kids.
+4. **Visibility:** Schedule for 7:00 PM – 8:00 PM PKT (corresponds to 9:00 AM – 10:00 AM US Eastern / peak morning scroll).
+5. **Shorts Remixing:** Allow video and audio remixing (boosts algorithmic surface area).
