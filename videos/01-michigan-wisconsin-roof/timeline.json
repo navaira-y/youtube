@@ -1,0 +1,1084 @@
+{
+  "duration": 54.607,
+  "fps": 30,
+  "clauses": [
+    {
+      "scene": "hook_wi",
+      "text": "Look at Wisconsin for a second.",
+      "start": 0.037,
+      "end": 1.523,
+      "words": [
+        {
+          "word": "Look",
+          "start": 0.037,
+          "end": 0.215
+        },
+        {
+          "word": "at",
+          "start": 0.215,
+          "end": 0.365
+        },
+        {
+          "word": "Wisconsin",
+          "start": 0.365,
+          "end": 0.856
+        },
+        {
+          "word": "for",
+          "start": 0.856,
+          "end": 1.019
+        },
+        {
+          "word": "a",
+          "start": 1.019,
+          "end": 1.154
+        },
+        {
+          "word": "second.",
+          "start": 1.154,
+          "end": 1.523
+        }
+      ]
+    },
+    {
+      "scene": "hook_up",
+      "text": "Why on earth does Michigan own its entire roof?",
+      "start": 1.673,
+      "end": 4.196,
+      "words": [
+        {
+          "word": "Why",
+          "start": 1.673,
+          "end": 1.865
+        },
+        {
+          "word": "on",
+          "start": 1.865,
+          "end": 2.039
+        },
+        {
+          "word": "earth",
+          "start": 2.039,
+          "end": 2.265
+        },
+        {
+          "word": "does",
+          "start": 2.265,
+          "end": 2.473
+        },
+        {
+          "word": "Michigan",
+          "start": 2.473,
+          "end": 3.031
+        },
+        {
+          "word": "own",
+          "start": 3.031,
+          "end": 3.223
+        },
+        {
+          "word": "its",
+          "start": 3.223,
+          "end": 3.414
+        },
+        {
+          "word": "entire",
+          "start": 3.414,
+          "end": 3.938
+        },
+        {
+          "word": "roof?",
+          "start": 3.938,
+          "end": 4.196
+        }
+      ]
+    },
+    {
+      "scene": "blame_ohio",
+      "text": "Yeah,",
+      "start": 4.383,
+      "end": 4.897,
+      "words": [
+        {
+          "word": "Yeah,",
+          "start": 4.383,
+          "end": 4.897
+        }
+      ]
+    },
+    {
+      "scene": "blame_ohio",
+      "text": "you can blame Ohio for that.",
+      "start": 4.991,
+      "end": 6.383,
+      "words": [
+        {
+          "word": "you",
+          "start": 4.991,
+          "end": 5.163
+        },
+        {
+          "word": "can",
+          "start": 5.163,
+          "end": 5.335
+        },
+        {
+          "word": "blame",
+          "start": 5.335,
+          "end": 5.665
+        },
+        {
+          "word": "Ohio",
+          "start": 5.665,
+          "end": 5.979
+        },
+        {
+          "word": "for",
+          "start": 5.979,
+          "end": 6.151
+        },
+        {
+          "word": "that.",
+          "start": 6.151,
+          "end": 6.383
+        }
+      ]
+    },
+    {
+      "scene": "toledo_claim",
+      "text": "Back in 1835,",
+      "start": 6.589,
+      "end": 7.925,
+      "words": [
+        {
+          "word": "Back",
+          "start": 6.589,
+          "end": 6.875
+        },
+        {
+          "word": "in",
+          "start": 6.875,
+          "end": 7.114
+        },
+        {
+          "word": "1835,",
+          "start": 7.114,
+          "end": 7.925
+        }
+      ]
+    },
+    {
+      "scene": "toledo_claim",
+      "text": "Michigan and Ohio both claimed a tiny strip of land around Toledo,",
+      "start": 8.019,
+      "end": 11.318,
+      "words": [
+        {
+          "word": "Michigan",
+          "start": 8.019,
+          "end": 8.506
+        },
+        {
+          "word": "and",
+          "start": 8.506,
+          "end": 8.673
+        },
+        {
+          "word": "Ohio",
+          "start": 8.673,
+          "end": 8.978
+        },
+        {
+          "word": "both",
+          "start": 8.978,
+          "end": 9.16
+        },
+        {
+          "word": "claimed",
+          "start": 9.16,
+          "end": 9.509
+        },
+        {
+          "word": "a",
+          "start": 9.509,
+          "end": 9.647
+        },
+        {
+          "word": "tiny",
+          "start": 9.647,
+          "end": 9.952
+        },
+        {
+          "word": "strip",
+          "start": 9.952,
+          "end": 10.148
+        },
+        {
+          "word": "of",
+          "start": 10.148,
+          "end": 10.301
+        },
+        {
+          "word": "land",
+          "start": 10.301,
+          "end": 10.483
+        },
+        {
+          "word": "around",
+          "start": 10.483,
+          "end": 10.817
+        },
+        {
+          "word": "Toledo,",
+          "start": 10.817,
+          "end": 11.318
+        }
+      ]
+    },
+    {
+      "scene": "militias",
+      "text": "and actually sent armed militias to fight over it.",
+      "start": 11.43,
+      "end": 13.748,
+      "words": [
+        {
+          "word": "and",
+          "start": 11.43,
+          "end": 11.585
+        },
+        {
+          "word": "actually",
+          "start": 11.585,
+          "end": 12.038
+        },
+        {
+          "word": "sent",
+          "start": 12.038,
+          "end": 12.207
+        },
+        {
+          "word": "armed",
+          "start": 12.207,
+          "end": 12.505
+        },
+        {
+          "word": "militias",
+          "start": 12.505,
+          "end": 12.958
+        },
+        {
+          "word": "to",
+          "start": 12.958,
+          "end": 13.099
+        },
+        {
+          "word": "fight",
+          "start": 13.099,
+          "end": 13.282
+        },
+        {
+          "word": "over",
+          "start": 13.282,
+          "end": 13.566
+        },
+        {
+          "word": "it.",
+          "start": 13.566,
+          "end": 13.748
+        }
+      ]
+    },
+    {
+      "scene": "nobody_died",
+      "text": "Nobody died.",
+      "start": 13.953,
+      "end": 14.757,
+      "words": [
+        {
+          "word": "Nobody",
+          "start": 13.953,
+          "end": 14.492
+        },
+        {
+          "word": "died.",
+          "start": 14.492,
+          "end": 14.757
+        }
+      ]
+    },
+    {
+      "scene": "pocketknife",
+      "text": "The entire war was one deputy getting poked with a pocketknife,",
+      "start": 14.944,
+      "end": 18.14,
+      "words": [
+        {
+          "word": "The",
+          "start": 14.944,
+          "end": 15.101
+        },
+        {
+          "word": "entire",
+          "start": 15.101,
+          "end": 15.532
+        },
+        {
+          "word": "war",
+          "start": 15.532,
+          "end": 15.69
+        },
+        {
+          "word": "was",
+          "start": 15.69,
+          "end": 15.848
+        },
+        {
+          "word": "one",
+          "start": 15.848,
+          "end": 16.121
+        },
+        {
+          "word": "deputy",
+          "start": 16.121,
+          "end": 16.552
+        },
+        {
+          "word": "getting",
+          "start": 16.552,
+          "end": 16.881
+        },
+        {
+          "word": "poked",
+          "start": 16.881,
+          "end": 17.182
+        },
+        {
+          "word": "with",
+          "start": 17.182,
+          "end": 17.354
+        },
+        {
+          "word": "a",
+          "start": 17.354,
+          "end": 17.483
+        },
+        {
+          "word": "pocketknife,",
+          "start": 17.483,
+          "end": 18.14
+        }
+      ]
+    },
+    {
+      "scene": "stickney",
+      "text": "by a guy whose dad actually named him Two Stickney.",
+      "start": 18.271,
+      "end": 21.093,
+      "words": [
+        {
+          "word": "by",
+          "start": 18.271,
+          "end": 18.444
+        },
+        {
+          "word": "a",
+          "start": 18.444,
+          "end": 18.6
+        },
+        {
+          "word": "guy",
+          "start": 18.6,
+          "end": 18.789
+        },
+        {
+          "word": "whose",
+          "start": 18.789,
+          "end": 19.151
+        },
+        {
+          "word": "dad",
+          "start": 19.151,
+          "end": 19.34
+        },
+        {
+          "word": "actually",
+          "start": 19.34,
+          "end": 19.892
+        },
+        {
+          "word": "named",
+          "start": 19.892,
+          "end": 20.254
+        },
+        {
+          "word": "him",
+          "start": 20.254,
+          "end": 20.443
+        },
+        {
+          "word": "Two",
+          "start": 20.443,
+          "end": 20.633
+        },
+        {
+          "word": "Stickney.",
+          "start": 20.633,
+          "end": 21.093
+        }
+      ]
+    },
+    {
+      "scene": "jackson",
+      "text": "President Andrew Jackson got tired of the whole mess,",
+      "start": 21.318,
+      "end": 23.907,
+      "words": [
+        {
+          "word": "President",
+          "start": 21.318,
+          "end": 21.83
+        },
+        {
+          "word": "Andrew",
+          "start": 21.83,
+          "end": 22.171
+        },
+        {
+          "word": "Jackson",
+          "start": 22.171,
+          "end": 22.527
+        },
+        {
+          "word": "got",
+          "start": 22.527,
+          "end": 22.698
+        },
+        {
+          "word": "tired",
+          "start": 22.698,
+          "end": 23.024
+        },
+        {
+          "word": "of",
+          "start": 23.024,
+          "end": 23.18
+        },
+        {
+          "word": "the",
+          "start": 23.18,
+          "end": 23.351
+        },
+        {
+          "word": "whole",
+          "start": 23.351,
+          "end": 23.677
+        },
+        {
+          "word": "mess,",
+          "start": 23.677,
+          "end": 23.907
+        }
+      ]
+    },
+    {
+      "scene": "jackson",
+      "text": "so Congress forced a deal.",
+      "start": 24.028,
+      "end": 25.411,
+      "words": [
+        {
+          "word": "so",
+          "start": 24.028,
+          "end": 24.202
+        },
+        {
+          "word": "Congress",
+          "start": 24.202,
+          "end": 24.617
+        },
+        {
+          "word": "forced",
+          "start": 24.617,
+          "end": 24.998
+        },
+        {
+          "word": "a",
+          "start": 24.998,
+          "end": 25.155
+        },
+        {
+          "word": "deal.",
+          "start": 25.155,
+          "end": 25.411
+        }
+      ]
+    },
+    {
+      "scene": "trade_ohio",
+      "text": "Ohio kept Toledo,",
+      "start": 25.542,
+      "end": 26.673,
+      "words": [
+        {
+          "word": "Ohio",
+          "start": 25.542,
+          "end": 25.891
+        },
+        {
+          "word": "kept",
+          "start": 25.891,
+          "end": 26.1
+        },
+        {
+          "word": "Toledo,",
+          "start": 26.1,
+          "end": 26.673
+        }
+      ]
+    },
+    {
+      "scene": "trade_up",
+      "text": "and Michigan got handed nine thousand square miles of frozen forest sitting right on top of Wisconsin.",
+      "start": 26.794,
+      "end": 31.589,
+      "words": [
+        {
+          "word": "and",
+          "start": 26.794,
+          "end": 26.959
+        },
+        {
+          "word": "Michigan",
+          "start": 26.959,
+          "end": 27.439
+        },
+        {
+          "word": "got",
+          "start": 27.439,
+          "end": 27.604
+        },
+        {
+          "word": "handed",
+          "start": 27.604,
+          "end": 27.934
+        },
+        {
+          "word": "nine",
+          "start": 27.934,
+          "end": 28.235
+        },
+        {
+          "word": "thousand",
+          "start": 28.235,
+          "end": 28.593
+        },
+        {
+          "word": "square",
+          "start": 28.593,
+          "end": 28.923
+        },
+        {
+          "word": "miles",
+          "start": 28.923,
+          "end": 29.238
+        },
+        {
+          "word": "of",
+          "start": 29.238,
+          "end": 29.389
+        },
+        {
+          "word": "frozen",
+          "start": 29.389,
+          "end": 29.718
+        },
+        {
+          "word": "forest",
+          "start": 29.718,
+          "end": 30.048
+        },
+        {
+          "word": "sitting",
+          "start": 30.048,
+          "end": 30.392
+        },
+        {
+          "word": "right",
+          "start": 30.392,
+          "end": 30.586
+        },
+        {
+          "word": "on",
+          "start": 30.586,
+          "end": 30.737
+        },
+        {
+          "word": "top",
+          "start": 30.737,
+          "end": 30.901
+        },
+        {
+          "word": "of",
+          "start": 30.901,
+          "end": 31.052
+        },
+        {
+          "word": "Wisconsin.",
+          "start": 31.052,
+          "end": 31.589
+        }
+      ]
+    },
+    {
+      "scene": "mi_hated",
+      "text": "Michigan hated it.",
+      "start": 31.794,
+      "end": 32.813,
+      "words": [
+        {
+          "word": "Michigan",
+          "start": 31.794,
+          "end": 32.289
+        },
+        {
+          "word": "hated",
+          "start": 32.289,
+          "end": 32.614
+        },
+        {
+          "word": "it.",
+          "start": 32.614,
+          "end": 32.813
+        }
+      ]
+    },
+    {
+      "scene": "superbowl",
+      "text": "And Ohio celebrated like they just won the Super Bowl,",
+      "start": 32.981,
+      "end": 35.458,
+      "words": [
+        {
+          "word": "And",
+          "start": 32.981,
+          "end": 33.137
+        },
+        {
+          "word": "Ohio",
+          "start": 33.137,
+          "end": 33.421
+        },
+        {
+          "word": "celebrated",
+          "start": 33.421,
+          "end": 34.016
+        },
+        {
+          "word": "like",
+          "start": 34.016,
+          "end": 34.3
+        },
+        {
+          "word": "they",
+          "start": 34.3,
+          "end": 34.47
+        },
+        {
+          "word": "just",
+          "start": 34.47,
+          "end": 34.639
+        },
+        {
+          "word": "won",
+          "start": 34.639,
+          "end": 34.795
+        },
+        {
+          "word": "the",
+          "start": 34.795,
+          "end": 34.951
+        },
+        {
+          "word": "Super",
+          "start": 34.951,
+          "end": 35.248
+        },
+        {
+          "word": "Bowl,",
+          "start": 35.248,
+          "end": 35.458
+        }
+      ]
+    },
+    {
+      "scene": "over_toledo",
+      "text": "over Toledo.",
+      "start": 35.701,
+      "end": 36.477,
+      "words": [
+        {
+          "word": "over",
+          "start": 35.701,
+          "end": 35.995
+        },
+        {
+          "word": "Toledo.",
+          "start": 35.995,
+          "end": 36.477
+        }
+      ]
+    },
+    {
+      "scene": "digging",
+      "text": "Then a few years later,",
+      "start": 36.72,
+      "end": 37.841,
+      "words": [
+        {
+          "word": "Then",
+          "start": 36.72,
+          "end": 36.915
+        },
+        {
+          "word": "a",
+          "start": 36.915,
+          "end": 37.062
+        },
+        {
+          "word": "few",
+          "start": 37.062,
+          "end": 37.241
+        },
+        {
+          "word": "years",
+          "start": 37.241,
+          "end": 37.452
+        },
+        {
+          "word": "later,",
+          "start": 37.452,
+          "end": 37.841
+        }
+      ]
+    },
+    {
+      "scene": "digging",
+      "text": "Michigan started digging,",
+      "start": 37.935,
+      "end": 39.075,
+      "words": [
+        {
+          "word": "Michigan",
+          "start": 37.935,
+          "end": 38.387
+        },
+        {
+          "word": "started",
+          "start": 38.387,
+          "end": 38.711
+        },
+        {
+          "word": "digging,",
+          "start": 38.711,
+          "end": 39.075
+        }
+      ]
+    },
+    {
+      "scene": "gold_rush",
+      "text": "and found more mineral wealth than the entire California Gold Rush,",
+      "start": 39.187,
+      "end": 42.402,
+      "words": [
+        {
+          "word": "and",
+          "start": 39.187,
+          "end": 39.355
+        },
+        {
+          "word": "found",
+          "start": 39.355,
+          "end": 39.552
+        },
+        {
+          "word": "more",
+          "start": 39.552,
+          "end": 39.858
+        },
+        {
+          "word": "mineral",
+          "start": 39.858,
+          "end": 40.331
+        },
+        {
+          "word": "wealth",
+          "start": 40.331,
+          "end": 40.543
+        },
+        {
+          "word": "than",
+          "start": 40.543,
+          "end": 40.726
+        },
+        {
+          "word": "the",
+          "start": 40.726,
+          "end": 40.894
+        },
+        {
+          "word": "entire",
+          "start": 40.894,
+          "end": 41.352
+        },
+        {
+          "word": "California",
+          "start": 41.352,
+          "end": 41.994
+        },
+        {
+          "word": "Gold",
+          "start": 41.994,
+          "end": 42.176
+        },
+        {
+          "word": "Rush,",
+          "start": 42.176,
+          "end": 42.402
+        }
+      ]
+    },
+    {
+      "scene": "copper_90",
+      "text": "eventually supplying ninety percent of America's copper,",
+      "start": 42.542,
+      "end": 45.159,
+      "words": [
+        {
+          "word": "eventually",
+          "start": 42.542,
+          "end": 43.106
+        },
+        {
+          "word": "supplying",
+          "start": 43.106,
+          "end": 43.441
+        },
+        {
+          "word": "ninety",
+          "start": 43.441,
+          "end": 43.844
+        },
+        {
+          "word": "percent",
+          "start": 43.844,
+          "end": 44.153
+        },
+        {
+          "word": "of",
+          "start": 44.153,
+          "end": 44.287
+        },
+        {
+          "word": "America's",
+          "start": 44.287,
+          "end": 44.826
+        },
+        {
+          "word": "copper,",
+          "start": 44.826,
+          "end": 45.159
+        }
+      ]
+    },
+    {
+      "scene": "iron_timber",
+      "text": "plus massive amounts of iron and timber.",
+      "start": 45.28,
+      "end": 47.308,
+      "words": [
+        {
+          "word": "plus",
+          "start": 45.28,
+          "end": 45.464
+        },
+        {
+          "word": "massive",
+          "start": 45.464,
+          "end": 45.942
+        },
+        {
+          "word": "amounts",
+          "start": 45.942,
+          "end": 46.295
+        },
+        {
+          "word": "of",
+          "start": 46.295,
+          "end": 46.449
+        },
+        {
+          "word": "iron",
+          "start": 46.449,
+          "end": 46.758
+        },
+        {
+          "word": "and",
+          "start": 46.758,
+          "end": 46.927
+        },
+        {
+          "word": "timber.",
+          "start": 46.927,
+          "end": 47.308
+        }
+      ]
+    },
+    {
+      "scene": "recap_ohio",
+      "text": "So Ohio walked away with Toledo,",
+      "start": 47.514,
+      "end": 49.542,
+      "words": [
+        {
+          "word": "So",
+          "start": 47.514,
+          "end": 47.688
+        },
+        {
+          "word": "Ohio",
+          "start": 47.688,
+          "end": 48.035
+        },
+        {
+          "word": "walked",
+          "start": 48.035,
+          "end": 48.417
+        },
+        {
+          "word": "away",
+          "start": 48.417,
+          "end": 48.764
+        },
+        {
+          "word": "with",
+          "start": 48.764,
+          "end": 48.972
+        },
+        {
+          "word": "Toledo,",
+          "start": 48.972,
+          "end": 49.542
+        }
+      ]
+    },
+    {
+      "scene": "recap_mi",
+      "text": "Michigan walked away rich,",
+      "start": 49.654,
+      "end": 51.0,
+      "words": [
+        {
+          "word": "Michigan",
+          "start": 49.654,
+          "end": 50.139
+        },
+        {
+          "word": "walked",
+          "start": 50.139,
+          "end": 50.472
+        },
+        {
+          "word": "away",
+          "start": 50.472,
+          "end": 50.776
+        },
+        {
+          "word": "rich,",
+          "start": 50.776,
+          "end": 51.0
+        }
+      ]
+    },
+    {
+      "scene": "recap_wi",
+      "text": "and poor Wisconsin wasn't even in the fight,",
+      "start": 51.131,
+      "end": 53.019,
+      "words": [
+        {
+          "word": "and",
+          "start": 51.131,
+          "end": 51.296
+        },
+        {
+          "word": "poor",
+          "start": 51.296,
+          "end": 51.476
+        },
+        {
+          "word": "Wisconsin",
+          "start": 51.476,
+          "end": 51.971
+        },
+        {
+          "word": "wasn't",
+          "start": 51.971,
+          "end": 52.165
+        },
+        {
+          "word": "even",
+          "start": 52.165,
+          "end": 52.466
+        },
+        {
+          "word": "in",
+          "start": 52.466,
+          "end": 52.617
+        },
+        {
+          "word": "the",
+          "start": 52.617,
+          "end": 52.782
+        },
+        {
+          "word": "fight,",
+          "start": 52.782,
+          "end": 53.019
+        }
+      ]
+    },
+    {
+      "scene": "lost_roof",
+      "text": "and still lost its roof.",
+      "start": 53.224,
+      "end": 54.402,
+      "words": [
+        {
+          "word": "and",
+          "start": 53.224,
+          "end": 53.434
+        },
+        {
+          "word": "still",
+          "start": 53.434,
+          "end": 53.681
+        },
+        {
+          "word": "lost",
+          "start": 53.681,
+          "end": 53.91
+        },
+        {
+          "word": "its",
+          "start": 53.91,
+          "end": 54.119
+        },
+        {
+          "word": "roof.",
+          "start": 54.119,
+          "end": 54.402
+        }
+      ]
+    }
+  ]
+}
