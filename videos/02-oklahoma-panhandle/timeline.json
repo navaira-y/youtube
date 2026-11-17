@@ -1,0 +1,21 @@
+{
+  "duration": 56.5,
+  "outro_buffer": 1.5,
+  "clauses": [
+    {"start": 0.10, "end": 2.20, "text": "Look at Oklahoma for a second."},
+    {"start": 2.35, "end": 6.80, "text": "Why on earth does it have this bizarre, skinny strip sticking out the side?"},
+    {"start": 7.00, "end": 9.40, "text": "Well, you can blame Texas for that."},
+    {"start": 9.60, "end": 14.10, "text": "Back in eighteen fifty, Texas wanted to join the United States."},
+    {"start": 14.25, "end": 16.10, "text": "But there was a catch."},
+    {"start": 16.25, "end": 21.00, "text": "Federal law banned slavery north of the thirty-six thirty parallel."},
+    {"start": 21.20, "end": 27.50, "text": "And Texas loved slavery so much, they literally sawed off their own top border and threw it away."},
+    {"start": 27.70, "end": 30.60, "text": "So Texas offered the strip to Kansas."},
+    {"start": 30.75, "end": 32.80, "text": "Kansas said, \"No thanks.\""},
+    {"start": 33.00, "end": 36.20, "text": "They offered it to Colorado and New Mexico."},
+    {"start": 36.35, "end": 38.30, "text": "Both slammed the door."},
+    {"start": 38.50, "end": 41.50, "text": "For forty whole years, nobody owned it."},
+    {"start": 41.65, "end": 49.00, "text": "It was literally called \"No Man's Land\"—an ungoverned strip where outlaws hung out because no state had jurisdiction."},
+    {"start": 49.20, "end": 53.00, "text": "Finally, Congress ran out of ideas and dumped it onto Oklahoma, because Oklahoma was the last territory left."},
+    {"start": 53.15, "end": 55.00, "text": "So while Texas walked away, Oklahoma was stuck holding the panhandle forever."}
+  ]
+}
