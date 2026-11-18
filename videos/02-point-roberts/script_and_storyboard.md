@@ -1,0 +1,28 @@
+# Border File 002 · Point Roberts, Washington
+
+**Premise:** The start and end of this school bus route are in the same state. Count the countries in the middle.
+
+**Cut:** 54.30 s · 1080 × 1920 · 30 fps. Rebuilt from the brief, starting at frame zero. The original Point Roberts project and `voice-07` master were not in the base commit. The eight new, user-selected `voice-00` takes are in `vo/`. `edit.json` is the copy source; `timeline.json` is the alignment to these takes, not a words-per-minute estimate.
+
+| Time | Final read | Picture and sound edit |
+|---|---|---|
+| 0.00–6.65 | **Four border crossings. Every school day.** These kids live in Washington. Their high school? Also Washington. | Start on the answer, not a logo animation. The school bus traces the bay and returns; CA → US → CA → US fills at the two mapped gates. Snap focus from the home pin to the school pin on the repeated “Washington.” |
+| 6.65–13.34 | This is Point Roberts. Five square miles of America hanging off a Canadian peninsula, just south of Vancouver. | Push into the gold land polygon. Flag its area, identify the peninsula, then pull back far enough to place Vancouver. Keep north up so the reveal is legible on mute. |
+| 13.34–21.45 | In eighteen forty-six, Britain and the U.S. picked the forty-ninth parallel. The line stayed straight. **The coast didn’t.** | Cut to warm paper: a ruler, the date, then pen on chart. Match-cut to the real coast. A surveying line sweeps east to west and colors the land on its south side. Leave the small American tip on screen for the punchline. |
+| 21.45–30.64 | Watch the school bus. North into British Columbia. Around the bay. South into Blaine. About twenty-five miles, and that’s just to get to first period. | Zoom out with the bus, draw its outbound trail behind it, change the counter at each crossing. The mileage is **one way**, not four crossings before the morning bell. Scanner notes hit the outbound beats. |
+| 30.64–39.76 | Last bell? Run it backwards. Four crossings a day. In two school years, that’s about fourteen hundred crossings. **That’s attendance, not study abroad.** | Bell, reverse trail, checks three and four. Smash-cut to an attendance slip. Count 4 × 180 × 2 to 1,440; stamp **PRESENT** on the joke. The number is an estimate, not a passport or a specific student’s record. |
+| 39.76–46.14 | Along Roosevelt Way, parts of that international border look like a drainage ditch. Same grass. Different country. | Macro map distinguishes the road along the border from the 56 Street/Tyee Drive port. Cut to the swale illustration; trace it into the grass. Opposite-side tags arrive on the two short sentences. |
+| 46.14–50.73 | Imagine being the getaway driver here. Your big car chase has a customs line. | Hypothetical, not a crime statistic. The car joins a queue and stops; the score pulls back before **PLEASE WAIT**. |
+| 50.73–54.30 | And who’s back in that line tomorrow? **American kids, clocking…** | Return to the opening map, bus at its starting point. No CTA, resolution chord, black tail or duplicate “American kids.” Next word on replay: **four**. |
+
+## Producer’s fact pass
+
+- **The joke is Washington → Washington.** By road the Point connects to the rest of Washington via BC. It is not an island. It has a local primary school; the story is specifically about students who travel to Blaine, not every child. Local reporting: [1](https://www.allpointbulletin.com/stories/parents-proposing-new-school-model,39739). Area and setting: [3](https://www.cp24.com/news/canada/2025/04/08/over-175-years-ago-this-us-town-was-left-behind-in-canada-heres-what-its-like-to-live-there-now/).
+- **The map is funnier than a motive.** Article I of the 1846 Oregon Treaty extends the 49th parallel westward to the channel, then turns south. It doesn’t establish that the negotiators never looked at a map. No invented conversation or claim of diplomatic blindness. National Archives transcript: [2](https://docsteach.org/document/oregon-treaty/).
+- **Count crossings, not inspections or ink.** A reported school round trip is over 50 miles with four crossings. The route is a geographic diagram, not GPS or a guarantee about which lane the bus uses. The estimate assumes riding each day for two 180-day years; actual attendance varies. [1](https://www.bbc.com/travel/article/20191201-a-us-town-only-reached-through-canada) [1](https://app.leg.wa.gov/rcw/default.aspx?cite=28A.150.220&pdf=true).
+- **Differentiate the ditch from the port.** The drainage-ditch observation is along Roosevelt Way; the formal road crossing connects 56 Street and Tyee Drive. No claim about a two-foot measurement or a felony for passing sugar. [1](https://www.bbc.com/travel/article/20191201-a-us-town-only-reached-through-canada) [1](https://en.wikipedia.org/wiki/Point_Roberts,_Washington).
+- **Don’t turn a punchline into a ranking.** “Imagine” makes the getaway beat a joke. No assertion that this is America’s safest town, no invented robbery, and no instructions about declaring stolen money.
+
+## Edit notes
+
+The region and close-up maps share one local projection. The vector route, gates, bus, labels, and scale bar move with it; the documentary-style inserts are clearly marked illustrations. Each image is an insert with an annotation or a cut, not the animation engine. The 38 aligned phrases average 1.43 s per phrase. Micro-events include a north-up pullback to Vancouver, ruler sweep, reversing bus, crossing ticks, counter roll, attendance stamp, ditch trace and stopped queue. The score is an original 124 BPM pulse, ducked under a centered voice. See `assets/CREDITS.md` for data and art provenance.
