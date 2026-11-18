@@ -1,69 +1,55 @@
 {
-  "total_duration": 57.16,
+  "total_duration": 55.43,
+  "fps": 30,
   "beats": [
     {
-      "beat": 1,
-      "id": "beat1",
+      "id": "beat_1",
       "start": 0.0,
-      "end": 4.93,
-      "duration": 4.93,
-      "text": "American kids in this town have to clear armed international customs four times a day... just to go to high school."
+      "end": 7.16,
+      "duration": 7.16,
+      "text": "These American kids have to clear armed international customs four times every day, just to go to high school."
     },
     {
-      "beat": 2,
-      "id": "beat2",
-      "start": 4.93,
-      "end": 9.63,
-      "duration": 4.7,
-      "text": "Welcome to Point Roberts, Washington\u2014a tiny piece of America that got accidentally glued to Canada."
+      "id": "beat_2",
+      "start": 7.16,
+      "end": 13.18,
+      "duration": 6.02,
+      "text": "Welcome to Point Roberts, Washington\u2014a chunk of the US accidentally stranded south of Canada."
     },
     {
-      "beat": 3,
-      "id": "beat3",
-      "start": 9.63,
-      "end": 16.55,
-      "duration": 6.92,
-      "text": "Back in 1846, Britain and the US agreed the forty-ninth parallel would be the border, without either government ever looking at an actual coastline map."
-    },
-    {
-      "beat": 4,
-      "id": "beat4",
-      "start": 16.55,
-      "end": 23.44,
+      "id": "beat_3",
+      "start": 13.18,
+      "end": 20.07,
       "duration": 6.89,
-      "text": "So the line chopped straight through the tip of a Canadian peninsula, leaving an American neighborhood stranded south of the line with zero roads to the rest of the country."
+      "text": "In 1846, diplomats drew the forty-ninth parallel border without looking at an actual coastline map."
     },
     {
-      "beat": 5,
-      "id": "beat5",
-      "start": 23.44,
-      "end": 33.78,
-      "duration": 10.34,
-      "text": "To do literally anything\u2014see a doctor, buy milk, or catch the school bus\u2014residents have to drive through Canada and re-enter America. By graduation, local teenagers have thicker passports than international diplomats."
+      "id": "beat_4",
+      "start": 20.07,
+      "end": 27.17,
+      "duration": 7.1,
+      "text": "The line sliced clean through this peninsula, trapping an American town with zero roads to the rest of the country."
     },
     {
-      "beat": 6,
-      "id": "beat6",
-      "start": 33.78,
-      "end": 43.52,
-      "duration": 9.74,
-      "text": "During twenty-twenty border lockdowns, the town was completely trapped. If you stepped across this tiny two-foot grass ditch to hand your neighbor a cup of sugar... you were committing an international felony."
+      "id": "beat_5",
+      "start": 27.17,
+      "end": 38.41,
+      "duration": 11.24,
+      "text": "To buy milk, see a doctor, or ride the school bus, residents must cross into Canada and re-enter the US. By graduation, these kids have more border stamps than international diplomats."
     },
     {
-      "beat": 7,
-      "id": "beat7",
-      "start": 43.52,
-      "end": 50.59,
-      "duration": 7.07,
-      "text": "The silver lining? It is practically crime-free. Because if you rob a store here, your only getaway route is waiting in customs to declare your stolen cash."
+      "id": "beat_6",
+      "start": 38.41,
+      "end": 48.06,
+      "duration": 9.65,
+      "text": "The silver lining? It is virtually crime-free. Because if you rob a store here, your only getaway route is waiting in customs to declare your stolen cash."
     },
     {
-      "beat": 8,
-      "id": "beat8",
-      "start": 50.59,
-      "end": 55.96,
-      "duration": 5.37,
-      "text": "Which means the only people bold enough to cross this international border every single day... are the American kids..."
+      "id": "beat_7",
+      "start": 48.06,
+      "end": 55.43,
+      "duration": 7.37,
+      "text": "Which means the only people bold enough to cross this international border every single day... are the American high schoolers..."
     }
   ]
 }
