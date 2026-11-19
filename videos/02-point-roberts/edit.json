@@ -1,18 +1,10 @@
 [
-  {"scene":"hook", "take":"01_hook", "groups":[
-    ["four", "Four border crossings."], ["schoolDay", "Every school day."], ["homeWA", "These kids live in Washington."], ["highSchool", "Their high school?"], ["alsoWA", "Also Washington."]]},
-  {"scene":"point", "take":"02_point", "groups":[
-    ["point", "This is Point Roberts."], ["area", "Five square miles of America"], ["tip", "hanging off a Canadian peninsula,"], ["vancouver", "just south of Vancouver."]]},
-  {"scene":"line", "take":"03_line", "groups":[
-    ["year", "In 1846,", "in eighteen forty six"], ["treaty", "Britain and the U.S.", "britain and the u s"], ["parallel", "picked the 49th parallel.", "picked the forty ninth parallel"], ["straight", "The line stayed straight."], ["coast", "The coast didn’t."]]},
-  {"scene":"bus", "take":"04_bus", "groups":[
-    ["watch", "Watch the school bus."], ["north", "North into British Columbia."], ["bay", "Around the bay."], ["south", "South into Blaine."], ["miles", "About 25 miles,", "about twenty five miles"], ["period", "and that’s just to get to first period."]]},
-  {"scene":"return", "take":"05_return", "groups":[
-    ["bell", "Last bell?"], ["reverse", "Run it backwards."], ["dayTotal", "Four crossings a day."], ["twoYears", "In two school years,"], ["total", "that’s about 1,400 crossings.", "that's about fourteen hundred crossings"], ["attendance", "That’s attendance,"], ["abroad", "not study abroad."]]},
-  {"scene":"ditch", "take":"06_ditch", "groups":[
-    ["street", "Along Roosevelt Way,"], ["boundary", "parts of that international border"], ["ditch", "look like a drainage ditch."], ["grass", "Same grass."], ["country", "Different country."]]},
-  {"scene":"booth", "take":"07_booth", "groups":[
-    ["imagine", "Imagine being the getaway driver here."], ["chase", "Your big car chase"], ["queue", "has a customs line."]]},
-  {"scene":"loop", "take":"08_loop", "groups":[
-    ["tomorrow", "And who’s back in that line tomorrow?"], ["kids", "American kids,"], ["clocking", "clocking…"]]}
+  {"scene":"excuse","take":"01_excuse","gap":0,"groups":[["mybus","My bus got stuck"],["canada","in Canada."],["mean","I mean, as an excuse"],["late","for being late to algebra,"],["bold","that’s a bold choice."]]},
+  {"scene":"here","take":"02_here","gap":0.12,"groups":[["look","But look at"],["point","Point Roberts, Washington."],["over","The high school’s over here"],["blaine","in Blaine."],["wa","That’s Washington too."]]},
+  {"scene":"shortcut","take":"03_duck","gap":0.46,"groups":[["across","Draw a straight line"],["water","across the bay"],["great","and you’ve got a great bus route."],["duck","If you’re a duck."]]},
+  {"scene":"history","take":"04_ruler","gap":0.12,"groups":[["year","In 1846,","in eighteen forty six"],["britain","Britain and America"],["drew","drew the border along"],["parallel","the 49th parallel.","the forty ninth parallel"],["see","See that little bit"],["peninsula","of the peninsula below it?"],["american","That’s the American bit."]]},
+  {"scene":"ride","take":"05_ride","gap":0.13,"groups":[["bus","So the bus heads north"],["enter","into Canada,"],["around","around the bay,"],["back","and back into Washington."],["two","Two border crossings,"],["first","and it’s not even"],["period","first period yet."]]},
+  {"scene":"bell","take":"06_bell","gap":0.18,"groups":[["bell","Then the bell rings"],["reverse","and they do it backwards."],["four","Four crossings"],["day","in a school day."]]},
+  {"scene":"work","take":"07_work","gap":0.65,"groups":[["teacher","Now the teacher wants him"],["show","to show his work."],["sure","Sure."],["desk","How much desk"],["got","have you got?"]]},
+  {"scene":"loop","take":"08_shortversion","gap":0.08,"groups":[["short","Or, the short version."]]}
 ]

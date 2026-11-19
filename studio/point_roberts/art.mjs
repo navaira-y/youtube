@@ -1,221 +1,199 @@
-// The edit is driven by the aligned VO cues. No browser, screenshotting, or static map plates.
-import fs from 'node:fs';
-import {C,D,S,W,H,dir,timeline,cues as q,f,clamp,mix,ramp,ease,smooth,rect,text,micro,stroke,circ,group,pill,bracket} from './layout.mjs';
-import {camera,basemap,boundary,route,routeFraction,routeLabels,pin,northScale,pointOutline,HOME,SCHOOL,gate1,gate2,busIcon} from './map.mjs';
+// One late slip motivates the whole cut. No masthead, chapter slides, cards or progress strip.
+import {timeline,phrases,cues as q,W,H,C,clamp,f,ramp,ease,mix,group,place,rect,circle,shape,stroke,type,image} from './layout.mjs';
+import {camera,basemap,borderLine,tipEdge,HOME,SCHOOL,LAT,GATES,road,routeProgress,position,mapBus,guardArm} from './map.mjs';
+import {pencil,ruler,lateSlip,house,school,sideBus,pondDuck,accordion} from './props.mjs';
 
-const jpeg=name=>'data:image/jpeg;base64,'+fs.readFileSync(dir+'assets/'+name+'.jpg').toString('base64');
-const photos={treaty:jpeg('doc_treaty_1846'),ditch:jpeg('doc_border_ditch'),booth:jpeg('doc_border_booth')};
-const defs=`<defs>
-  <linearGradient id="nightTop" x2="0" y2="1"><stop stop-color="#09171c"/><stop offset=".6" stop-color="#0a1b20" stop-opacity=".94"/><stop offset="1" stop-color="#0a1b20" stop-opacity="0"/></linearGradient>
-  <linearGradient id="nightFoot" x2="0" y2="1"><stop stop-color="#0a191e" stop-opacity="0"/><stop offset=".30" stop-color="#0a191e" stop-opacity=".96"/><stop offset="1" stop-color="#09171c"/></linearGradient>
-  <linearGradient id="dayTop" x2="0" y2="1"><stop stop-color="#f2e9d4"/><stop offset=".64" stop-color="#f2e9d4" stop-opacity=".95"/><stop offset="1" stop-color="#f2e9d4" stop-opacity="0"/></linearGradient>
-  <linearGradient id="dayFoot" x2="0" y2="1"><stop stop-color="#f0e7cf" stop-opacity="0"/><stop offset=".30" stop-color="#f0e7cf" stop-opacity=".97"/><stop offset="1" stop-color="#eee4ce"/></linearGradient>
-  <pattern id="screen" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".9" fill="#081715" opacity=".26"/><circle cx="8" cy="9" r=".7" fill="#d9e7cb" opacity=".17"/></pattern>
-  <pattern id="ruling" width="45" height="45" patternUnits="userSpaceOnUse"><path d="M0 45V0h45" fill="none" stroke="#697976" stroke-width="1" opacity=".17"/></pattern>
-  <pattern id="ticketLines" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0l7 7" stroke="#8e8158" opacity=".2"/></pattern>
-</defs>`;
-const chapters={hook:'01   /   THE SCHOOL RUN',point:'02   /   THE LOCATION',line:'03   /   THE PAPER TRAIL',bus:'04   /   THE MORNING BUS',return:'05   /   THE RETURN TRIP',ditch:'06   /   AT GROUND LEVEL',booth:'07   /   THOUGHT EXPERIMENT',loop:'08   /   TOMORROW MORNING'};
-const lines={homeWA:['These kids live','in Washington.'],area:['Five square miles','of America'],tip:['hanging off a','Canadian peninsula,'],vancouver:['just south of Vancouver.'],parallel:['picked the 49th parallel.'],north:['North into','British Columbia.'],period:['and that’s just to','get to first period.'],total:['that’s about','1,400 crossings.'],boundary:['parts of that','international border'],ditch:['look like a drainage ditch.'],imagine:['Imagine being the','getaway driver here.'],tomorrow:['And who’s back in','that line tomorrow?']};
-
-function brand(light) {
-  const fg=light?C.ink:C.white, fine=light?'#877960':'#607a78', accent=light?'#a8422c':C.gold;
-  const logo=stroke('M70 125V91h30v14H84v20z',accent,4)+rect(91,111,17,14,accent);
-  return logo+text(124,120,'ODD STATE OUT',29,fg,{font:D,weight:800,space:2})
-    +micro(1007,118,'BORDER FILE  /  002',fine,22,'end')+stroke('M70 152h938',fine,1.5);
+const meanEnd=q.mean, noteX=507,noteY=870;
+function shot(name,k=1,cx=W/2,cy=H/2){return group(image(name,0,0,W,H),`transform="translate(540 960) scale(${k.toFixed(4)}) translate(${-f(cx)} ${-f(cy)})"`);}
+function teacher(t,{close=false,yes=false}={}){
+  if(yes)return shot('teacher_concedes.jpg',1.075+ease(t,q.got,q.short)*.055,544,941);
+  if(close){const k=1.53+.11*ease(t,q.bold,q.look);return shot('teacher_reaction.jpg',k,540,832);}
+  return shot('teacher_reaction.jpg',1.075,539,926);
 }
-function title(t,id,light) {
-  const hookMatch=id==='loop'&&t>=q.clocking+.18, tag=hookMatch?'hook':id;
-  const fg=light?C.ink:C.white, ac=light?'#aa472d':C.gold;
-  let s=rect(70,210,13,13,ac)+micro(98,224,chapters[tag],light?'#745841':C.mint,25);
-  const h=(y,str,size,color)=>text(64,y,str,size,color,{font:D,weight:800,space:-4.8});
-  const pair=(a,b,n=108,m=102)=>h(360,a,n,fg)+h(462,b,m,ac);
-  switch(tag){
-  case 'hook': s+=pair('4 crossings.','1 school day.',125,109);break;
-  case 'point': s+=pair('America’s','loose end.',117,110);break;
-  case 'line':
-    if(t<q.parallel){s+=h(430,'1846.',195,fg)+stroke('M685 305v115',ac,3)
-      +micro(710,346,'OREGON',ac,26)+micro(710,387,'TREATY',ac,26);}
-    else s+=pair('Straight line.','Crooked coast.',101,98);
-    break;
-  case 'bus':s+=pair('Washington,','via Canada.',110,104);break;
-  case 'return':s+=t<q.twoYears?pair('Last bell.','Reverse it.',114,107):pair('The attendance','record.',91,114);break;
-  case 'ditch':s+=pair('The border,','at lawn level.',112,100);break;
-  case 'booth':s+=pair('Some getaway','plan.',96,119);break;
-  case 'loop':s+=pair('Same bus.','Tomorrow.',116,111);break;
+function opening(t){
+  // A one-second flash of the actual WA/BC line proves the premise on the word “Canada.”
+  if(t>=q.canada+.12 && t<meanEnd){
+    const u=ease(t,q.canada+.12,meanEnd-.10), cam=camera(q.bus+.15+u*.59,'ride');
+    const [x,y]=cam.p(...GATES[0]),v=routeProgress(q.enter+.06)*(.16+u*.47);
+    return basemap(cam,t)+borderLine(cam)+type(x-102,y-90,'Canada',79,{fill:'#34563c',edge:'#d2d6b0',thick:4})
+      +type(clamp(x-122,60,540),y+312,'Point Roberts, WA',54,{fill:'#493a28',edge:'#f3dda9',thick:3})
+      +guardArm(cam,0,q.bus,false)+mapBus(cam,v,false,1.54);
   }
-  return s;
-}
-function transcript(t,scene,light){
-  let g=scene.groups[0];for(const c of scene.groups)if(t>=c.start)g=c;
-  const a=light?C.ink:C.white,ac=light?'#a2432a':C.gold,muted=light?'#796c54':'#77948f';
-  const ln=lines[g.key]??[g.text];
-  const dy=(1-ease(t,g.start,g.start+.095))*6;
-  let s=stroke('M70 1324h938',muted,1.4)+rect(70,1322,70,4,ac)+micro(70,1373,'POINT ROBERTS   /   WASHINGTON',muted,22);
-  ln.forEach((str,i)=>{
-    const size=str.length>22?60:65;
-    s+=text(68,(ln.length===1?1474:1450+i*71)+dy,str,size,a,{font:D,weight:700,space:-1.9});
-  });
-  const idx=timeline.scenes.indexOf(scene);
-  for(let i=0;i<8;i++){
-    const x=70+i*51;
-    s+=rect(x,1570,41,5,muted,1,.40);
-    if(i<=idx)s+=rect(x,1570,41*(i<idx?1:ramp(t,scene.start,scene.end)),5,ac,1);
+  if(t<meanEnd){
+    const slap=ease(t,0,.21),circleU=ease(t,q.canada+.16,q.canada+.69);
+    let s=shot('desk_overhead.jpg')+place(lateSlip({circleU}),noteX+(1-slap)*39,noteY-(1-slap)*42,1.09+(1-slap)*.03,-5-(1-slap)*5);
+    if(t>q.canada-.18){const u=ease(t,q.canada-.18,q.canada+.08),a=(.45+circleU*1.88)*Math.PI;
+      s+=pencil(536+222*Math.cos(a)+480*(1-u),873+95*Math.sin(a)-220*(1-u),-47+6*circleU,.98);}
+    return s;
   }
-  return s+micro(70,1630,'49° N    /    PACIFIC NORTHWEST',muted,20);
+  if(t<q.late){const u=ease(t,q.mean,q.mean+.46);return teacher(t)+place(lateSlip(),702,1787+350*u,.53,14-8*u);}
+  if(t<q.bold){const u=ease(t,q.late,q.bold);return shot('desk_overhead.jpg',1.08,545,936)
+    +place(lateSlip({circleU:1,query:u>.36}),481,916,1.20,-9+3*u)+pencil(722+u*58,861-u*62,-45+14*u,1.13);}
+  // A cut IN to the skeptical expression on the punch word, not another headline about it.
+  const drop=ease(t,q.bold,q.bold+.23);
+  return teacher(t,{close:true})+place(lateSlip(),661,1845+233*drop,.47,12);
 }
-function flashRing(cam,ll,t,start,col){
-  const p=ramp(t,start,start+.72),[x,y]=cam.p(...ll);
-  return p>0&&p<1?circ(x,y,11+47*p,'none',`stroke="${col}" stroke-width="3" opacity="${f(.9*(1-p))}"`):'';
-}
-function country(cam) {
-  const [x,y]=cam.p(-122.922,49.135);
-  return micro(x,y,'BRITISH COLUMBIA','#b4cfc2',25,'middle');
-}
-function ledger(t,count,label='CROSSINGS',y=1204){
-  // Four notches, not a prop passport. The US/CA sequence is the visual joke.
-  let s=rect(276,y,529,67,C.ink,5,.96)+micro(295,y+42,label,C.mute,20);
-  for(let i=0;i<4;i++){
-    const x=458+i*82,on=i<count,col=i%2?C.mint:C.gold;
-    s+=rect(x,y+12,72,43,on?col:'#274047',3)+text(x+36,y+42,i%2?'US':'CA',25,on?C.ink:'#96aeab',{anchor:'middle'});
+function inFrame(x,y){return x> -130&&x<W+130&&y>140&&y<1430;}
+function labels(cam,{bc=true,bay=true,home=true,end=true,underline=0}={}){
+  let s='';const [hx,hy]=cam.p(...HOME),[sx,sy]=cam.p(...SCHOOL);
+  if(bc){const wide=cam.z<4.5, [x,y]=wide?cam.p(-122.913,49.147):cam.p(cam.lon,49.0327);
+    if(inFrame(x,y))s+=type(clamp(x,239,822),y,'British Columbia',wide?49:56,{anchor:'middle',weight:400,fill:'#45634f',edge:'#b9c39c',thick:2.3});}
+  if(bay&&cam.z<4.8){const [x,y]=cam.p(-122.933,49.032);if(inFrame(x,y))s+=group(type(x,y,'Boundary Bay',44,{anchor:'middle',weight:400,fill:'#345f66',edge:'#a3c4b6',thick:2}),`transform="rotate(-7 ${f(x)} ${f(y)})"`);}
+  if(home&&inFrame(hx,hy)){
+    const wide=cam.z<4,sz=wide?44:61,xx=clamp(hx-(wide?44:142),48,610);
+    s+=house(hx,hy,wide?.67:1.12)+type(xx,hy+(wide?67:97),'Point Roberts, WA',sz,{fill:C.ink,edge:'#f7e5bc',thick:5});
+    if(underline)s+=stroke(`M${f(xx+sz*5.13)} ${f(hy+(wide?76:105))}q${f(19*underline)} 3 ${f(47*underline)} -4`,'#ab4538',4);
+  }
+  if(end&&inFrame(sx,sy)){
+    const wide=cam.z<4,sz=wide?46:61,xx=clamp(sx+(wide?-6:100),270,911);
+    s+=school(sx,sy,wide?.66:1.23)+type(xx,sy+(wide?58:92),'Blaine, WA',sz,{anchor:'end',fill:C.ink,edge:'#f7e5bc',thick:5});
+    if(underline)s+=stroke(`M${f(xx-sz*1.05)} ${f(sy+(wide?67:102))}q${f(19*underline)} 4 ${f(45*underline)} -3`,'#ab4538',4);
   }return s;
 }
-function overviewArt(cam,t,loop=false){
-  let s=boundary(cam)+country(cam);
-  const pm=!loop&&t>=q.schoolDay;
-  const v=loop?(1-ease(t,q.tomorrow,q.clocking)):(pm?1-ease(t,q.schoolDay,q.homeWA):ease(t,0,q.schoolDay-.12));
-  // The cold open demonstrates one real round trip, never four checks on one leg.
-  s+=route(cam,t,v,{icon:true,reverse:pm||(loop&&t<q.clocking)});
-  s+=routeLabels(cam,{home:!loop&&t>=q.homeWA&&t<q.point?'HOME / WA':'POINT ROBERTS',school:!loop&&t>=q.highSchool?'SCHOOL / WA':'BLAINE'});
-  if(!loop)s+=flashRing(cam,HOME,t,q.homeWA,C.gold)+flashRing(cam,SCHOOL,t,q.alsoWA,C.mint);
-  const count=loop?(t>=q.clocking?0:(v<=gate1?4:v<=gate2?3:2)):(pm?(v<=gate1?4:v<=gate2?3:2):(v>=gate2?2:v>=gate1?1:0));
-  return s+ledger(t,count)+northScale(cam);
+function location(t){
+  const cam=camera(t,'here');let s=basemap(cam,t)+borderLine(cam)+tipEdge(cam,'#a44f34','none',3);
+  s+=labels(cam,{underline:ease(t,q.wa,q.wa+.28)});
+  if(t<q.point+.39){const [x,y]=cam.p(-123.120,49.28);if(inFrame(x,y))s+=circle(x,y,7,'#435942')+type(x+15,y-14,'Vancouver',44,{fill:'#344f43',edge:'#c1d1af',thick:3});}
+  if(t>q.point+.39&&t<q.over-.1){const [x,y]=cam.p(-123.050,48.9761),u=ease(t,q.point+.53,q.point+.90);
+    const xx=clamp(x-196,135,730);s+=group(stroke(`M${f(x)} ${f(y)}q-43 66 -98 65`,C.navy,3.2)+type(xx,y+117,'about 5 sq mi',37,{weight:400,fill:C.navy,edge:'#bdcdb5',thick:3}),`opacity="${f(u)}"`);}
+  return s;
 }
-function pointArt(cam,t,paper=false){
-  const light=paper?'#84502c':C.gold;
-  let s=boundary(cam,1,paper)+pointOutline(cam,paper);
-  if(t<q.vancouver-.4||paper){
-    const [x,y]=cam.p(-123.058,48.9877),a=ease(t,q.point+.18,q.point+.65);
-    s+=group(text(x,y,'POINT ROBERTS',45,C.ink,{font:D,weight:800,anchor:'middle',space:-1})
-      +text(x,y+41,'WASHINGTON',27,C.ink,{anchor:'middle',space:2}),'opacity="'+f(paper?1:a)+'"');
-    if(!paper&&t>=q.area){
-      const [bx,by]=cam.p(-123.035,48.996),dy=85*ease(t,q.area,q.area+.32);
-      s+=stroke(`M${f(bx)} ${f(by)}l32 -${f(dy)}h82`,C.ink,5)+circ(bx,by,5,C.ink)
-        +pill(bx-7,by-dy-62,'~5 SQ MI',C.ink,light,27,170);
-      if(t>=q.tip){const [px,py]=cam.p(-123.058,49.012);s+=micro(px,py,'CANADIAN PENINSULA',C.mint,24,'middle');}
-    }else if(!paper){const [xx,yy]=cam.p(-123.058,49.02);s+=micro(xx,yy,'TSAWWASSEN  /  BC',C.mint,25,'middle');}
-  }else{
-    const [ax,ay]=cam.p(-123.12,49.28),[bx,by]=cam.p(...HOME);
-    const prog=ease(t,q.vancouver-.36,q.vancouver+.22);
-    s+=stroke(`M${f(bx)} ${f(by)}L${f(mix(bx,ax,prog))} ${f(mix(by,ay,prog))}`,C.mint,2.6,'stroke-dasharray="4 10"')
-      +pin(cam,-123.12,49.28,'VANCOUVER',{dy:-40,col:C.mint,wide:175})+pin(cam,...HOME,'POINT ROBERTS',{dy:28,wide:214});
+function shortcut(t){
+  if(t>=q.duck-.10){
+    const u=ramp(t,q.duck-.10,q.year),x=mix(198,801,u);let s=shot('bay_waterline.jpg',1.095,526+u*28,949-u*8);
+    // The mallard actually takes the imagined shortcut; the bus stays ashore.
+    s+=pondDuck(t,x,1060+Math.sin(u*Math.PI)*35,500+u*58);return s;
   }
-  return s+northScale(cam,paper);
+  const cam=camera(t,'shortcut'),a=cam.p(...HOME),b=cam.p(...SCHOOL),u=ease(t,q.across,q.great-.06),
+    xx=mix(a[0],b[0],u),yy=mix(a[1],b[1],u);
+  let s=basemap(cam,t)+borderLine(cam)+labels(cam,{bc:false,bay:true});
+  s+=stroke(`M${f(a[0])} ${f(a[1])}L${f(xx)} ${f(yy)}`,'#f5e8bd',9)+stroke(`M${f(a[0])} ${f(a[1])}L${f(xx)} ${f(yy)}`,C.navy,5,'stroke-dasharray="12 12"');
+  if(u<1)s+=pencil(xx,yy,-56,.76);
+  if(t>q.water+.16){
+    const arrive=ease(t,q.water+.16,q.great+.45), shore=.118*arrive;
+    const bx=mix(a[0],b[0],shore),by=mix(a[1],b[1],shore),w=mix(125,306,ease(t,q.great-.14,q.great+.55));
+    const bump=Math.sin(Math.PI*ramp(t,q.great+.34,q.great+.69));
+    s+=sideBus(bx-w*.34,by+1,w,5*bump);
+    if(t>q.great+.62){const look=ease(t,q.great+.62,q.great+1.18);s+=group(type(bx+25,by-59,'…',75,{fill:C.navy,edge:'#c2d3bd',thick:4}),`opacity="${f(look)}"`);}
+  }return s;
 }
-function plate(key,t,start,light,label){
-  const x=66,y=538,w=948,h=637,edge=light?'#8a775d':'#93b3aa',fg=light?C.ink:C.white;
-  const prog=ease(t,start,start+.24),offset=(1-prog)*18;
-  return group(rect(x-5,y-5,w+10,h+10,light?'#fff9e8':'#31454a')
-    +`<image x="${x}" y="${y}" width="${w}" height="${h}" xlink:href="${photos[key]}" preserveAspectRatio="xMidYMid slice"/>`
-    +bracket(x-10,y-10,w+20,h+20,edge)
-    +pill(x+16,y+16,'ILLUSTRATION',C.ink,C.white,22,202)
-    +stroke(`M${x} 1212h${w}`,edge,1.5)+micro(x,1255,label,fg,23)
-    +micro(1006,1255,key==='treaty'?'PL. 01':key==='ditch'?'PL. 02':'PL. 03',edge,21,'end'),
-    `transform="translate(0 ${f(offset)})"`);
+function history(t){
+  if(t>=q.american-.13){
+    // Match the neat line on paper to the messy little line on the ground.
+    const u=ease(t,q.american-.13,q.american+.90),v=ease(t,q.american+.08,q.american+.46);
+    let s=shot('roosevelt_ditch.jpg',1.13+.037*u,529,987+14*u);
+    s+=type(155,729,'B.C.',54,{fill:'#334633',edge:'#fff2cf',thick:7});
+    s+=group(type(351,935,'Border ditch',66,{fill:C.navy,edge:'#fff1d0',thick:4.4})
+      +stroke('M644 945q45 34 24 104m-14 -21 14 21 17 -16','#f8e9c3',10)+stroke('M644 945q45 34 24 104m-14 -21 14 21 17 -16',C.navy,4),`opacity="${f(v)}"`);
+    return s+group(type(839,1308,'Roosevelt Way, WA',54,{anchor:'end',fill:C.ink,edge:'#fff3d8',thick:8}), 'transform="rotate(-10 680 1300)"');
+  }
+  const cam=camera(t,'history'),u=ease(t,q.drew-.12,q.parallel+.66),left=Math.max(-15,cam.p(-123.319,LAT)[0]);
+  const [,y]=cam.p(0,LAT);let s=basemap(cam,t,{paper:true,cut:u})+borderLine(cam,u,{ink:'#9b493b'});
+  // Date written on the map margin; one physical school ruler draws the actual boundary.
+  const dateOpacity=1-ease(t,q.see-.20,q.see+.24);
+  if(dateOpacity>0)s+=group(type(112,377,'1846',137,{fill:'#5b4c39',weight:400})+type(128,427,'Oregon Treaty',45,{weight:400,fill:'#66573e'}),`transform="rotate(-5 132 392)" opacity="${f(dateOpacity)}"`);
+  const slap=ease(t,q.year,q.year+.30),leave=ease(t,q.see-.08,q.see+.72);
+  if(leave<1){
+    s+=ruler(488-420*(1-slap)+725*leave,y-7-240*(1-slap)-450*leave,13*(1-slap)-19*leave);
+    if(t>=q.drew-.30)s+=pencil(mix(W+3,left,u)+360*leave,y-3-310*leave,-49,1.21);
+  }
+  if(t>=q.parallel-.17)s+=type(68,y+50,'49° N',44,{fill:'#914633',edge:'#e6d9bc',thick:3});
+  if(t>=q.see-.03){
+    const p=ease(t,q.see-.03,q.see+.41),[x,yy]=cam.p(-123.055,48.9835);
+    s+=tipEdge(cam,'#984731','none',3+2*p)+group(type(x,yy,'Point Roberts',62,{anchor:'middle',fill:'#533c2d'})
+      +type(x,yy+54,'Washington',41,{anchor:'middle',weight:400,fill:'#533c2d'}),`opacity="${f(p)}"`);
+  }return s;
 }
-function treatyArt(cam,t){
-  if(t<q.parallel){
-    let s=plate('treaty',t,q.year,true,'OREGON TREATY    /    15 JUNE 1846');
-    if(t>=q.treaty){
-      const p=ease(t,q.treaty,q.treaty+.46),x=mix(206,822,p),y=mix(716,1050,p);
-      s+=stroke(`M206 716L${f(x)} ${f(y)}`,'#fff0bc',5)+circ(x,y,7,'#fff0bc')+pill(115,1068,'BRITAIN  /  UNITED STATES',C.ink,C.paper,24,410);
+function classroomClock(t){
+  const ring=t>=q.bell&&t<q.reverse+.02,spin=ease(t,q.bell-.16,q.bell+.37),cx=786,cy=453;
+  let s=rect(0,0,W,H,'#cbbe9a')+shape('M0 650L1080 608v1014L0 1687Z','#815e40')
+    +shape('M0 682L1080 637v953L0 1648Z','#365854')+stroke('M0 663l1080 -45m-1080 1049 1080-65','#ac8b5e',9);
+  s+=`<defs><pattern id="chalkGrain" width="409" height="409" patternUnits="userSpaceOnUse">${image('pigment.png',0,0,409,409)}</pattern></defs>`+rect(0,0,W,H,'url(#chalkGrain)',0,.35);
+  s+=group(type(80,880,'Algebra',130,{weight:400,fill:'#e1e0c5'})+stroke('M82 906q174 -4 332 0','#bcc9b5',3.4)
+    +type(127,1097,'2x + 3 = 11',87,{weight:400,fill:'#d3d7bf'})+type(480,1264,'x = ?',76,{weight:400,fill:'#e1ce85'}),'transform="rotate(-2 490 923)"');
+  const z=1.06,x=332+((ring?Math.sin((t-q.bell)*96)*4:0)),y=476;
+  const dome=`<defs><radialGradient id="dome" cx=".35" cy=".25" r=".82"><stop stop-color="#de8960"/><stop offset=".35" stop-color="#be5139"/><stop offset=".76" stop-color="#913a2c"/><stop offset="1" stop-color="#592f28"/></radialGradient></defs>`;
+  s+=place(dome+rect(-120,-94,165,243,'#525248',16)+circle(0,0,133,'#5f5747')+circle(-3,-5,129,'url(#dome)')
+    +stroke('M-98 -47q19 -48 68 -61','#e6a384',5,'opacity=".76"')+circle(-4,-4,14,'#a09378')+stroke('M-10 1l12 -10','#615849',3)
+    +group(stroke('M-116 104l38 49 43 -36','#55534c',11)+circle(-32,112,16,'#928a76'),`transform="rotate(${ring?f(15*Math.sin((t-q.bell)*94)):0} -116 104)"`)
+    +(ring?stroke('M-155 -78q-22 44 -11 79m327 -92q19 42 13 78','#796b54',4):''),x,y,z);
+  s+=circle(cx,cy,119,'#726d5e')+circle(cx-2,cy-3,109,'#e6dec2')+circle(cx,cy,101,'#f1e9cf');
+  for(let i=0;i<12;i++)s+=group(stroke(`M${cx} ${cy-90}v${i%3?8:15}`,'#52554c',i%3?3:5),`transform="rotate(${i*30} ${cx} ${cy})"`);
+  for(const [len,deg,ww] of [[52,mix(239,450,spin),8],[77,mix(348,720,spin),5.4]])s+=group(stroke(`M${cx} ${cy+6}v-${len+6}`,'#49514a',ww),`transform="rotate(${f(deg)} ${cx} ${cy})"`);
+  s+=circle(cx,cy,8,'#7d715a');
+  return group(s,`transform="translate(540 860) scale(${1.012+.042*ease(t,q.first,q.reverse)}) translate(-540 -860)"`);
+}
+function commute(t,pm){
+  if((!pm&&t>=q.first)||(pm&&t<q.reverse-.07))return classroomClock(t);
+  if(!pm && t>=q.back+.67){
+    const closer=ease(t,q.two-.08,q.two+.24),arrive=ease(t,q.back+.67,q.two-.08);
+    let s=shot('getaway_at_customs.jpg',1.105+.025*arrive+.093*closer,549+24*closer,934-29*closer);
+    if(t>=q.two+.14){const u=ease(t,q.two+.14,q.two+.31);
+      // His great escape has come to a complete stop. One beat, then the clerk speaks.
+      const bubble=shape('M-222 -62Q-65 -108 141 -74q127 13 95 96-8 28-56 41l32 67-81-56Q-6 96-158 77q-100-16-104-64-4-45 40-75Z','#fffae2','stroke="#36423a" stroke-width="4"')
+        +type(-12,-5,'Anything to',60,{anchor:'middle',fill:'#2f3f38'})+type(10,53,'declare?',60,{anchor:'middle',fill:'#2f3f38'});
+      s+=place(bubble,539,439,.9+.1*u,-3+3*u);
     }return s;
   }
-  const p=ease(t,q.parallel,q.parallel+1.65),[,y]=cam.p(0,49.0021);
-  let s=boundary(cam,p,true,false);
-  // An actual drafting scale rides the line as it sweeps east to west.
-  for(let i=0;i<32;i++)if(1080-i*36>1080*(1-p))s+=stroke(`M${1080-i*36} ${f(y)}v-${i%4?9:22}`,'#963e2a',2.5);
-  s+=pill(80,y-81,'49th PARALLEL','#873a2c',C.white,25,240);
-  if(t>=q.straight)s+=pointOutline(cam,true);
-  const [x,yy]=cam.p(-123.056,48.9873);
-  s+=text(x,yy,'POINT ROBERTS',42,C.ink,{font:D,weight:800,anchor:'middle',space:-1});
-  if(t>=q.coast)s+=pill(x-118,yy+22,'STILL U.S. LAND',C.ink,C.paper,23,236)+flashRing(cam,[-123.045,48.976],t,q.coast,'#9b3c27');
-  return s+northScale(cam,true);
-}
-function busArt(cam,t,returning=false){
-  const v=routeFraction(t),n=returning?(v<=gate1?4:v<=gate2?3:2):(v>=gate2?2:v>=gate1?1:0);
-  let s=boundary(cam)+country(cam)+route(cam,t,v,{reverse:returning})+routeLabels(cam)
-    +flashRing(cam,[-123.0673,49.0021],t,returning?q.dayTotal-.04:q.north+.05,C.gold)
-    +flashRing(cam,[-122.75495,49.0021],t,returning?q.reverse-.05:q.south+.76,C.mint);
-  if(t>=q.miles&&!returning){
-    const [x,y]=cam.p(-122.919,49.061);
-    s+=pill(x-115,y-15,'~25 MI  /  AM',C.ink,C.gold,26,230);
+  const cam=camera(t,pm?'bell':'ride'),v=routeProgress(t);
+  let s=basemap(cam,t)+borderLine(cam)+road(cam,v,pm)+labels(cam,{bay:true,bc:!pm||t<q.day-.16});
+  if(!pm&&t>=q.enter+.53){const [x,y]=cam.p(-122.936,49.094),u=ease(t,q.enter+.53,q.around+.10);
+    if(inFrame(x,y))s+=group(type(x,y-29,'≈25 mi to class',49,{anchor:'middle',fill:'#39493b',edge:'#e1d9b0',thick:4}),`transform="rotate(-3 ${f(x)} ${f(y)})" opacity="${f(u)}"`);
   }
-  if(t>=q.period&&!returning)s+=flashRing(cam,SCHOOL,t,q.period,C.mint);
-  return s+ledger(t,n,returning?'PM / HOME':'AM / BUS')+northScale(cam);
-}
-function ticket(t){
-  const y=554+(1-ease(t,q.twoYears,q.twoYears+.24))*40, x=82,w=892,h=685;
-  let s=rect(x,y,w,h,C.paper,9)+rect(x,y,w,27,'url(#ticketLines)')+rect(x+28,y+50,14,14,'#b65a38')
-    +micro(x+57,y+66,'SCHOOL ATTENDANCE  /  ESTIMATE',C.darkMute,23)
-    +stroke(`M${x+35} ${f(y+99)}h${w-70}`,C.ink,2)+micro(x+38,y+158,'BORDER CROSSINGS',C.darkMute,27);
-  const n=t<q.total?4:Math.round(mix(4,1440,ease(t,q.total,q.total+.77)));
-  s+=text(x+29,y+364,n.toLocaleString('en-US'),199,C.ink,{font:D,weight:800,space:-9})
-    +stroke(`M${x} ${f(y+411)}h${w}`,C.darkMute,2,'stroke-dasharray="9 10"')+circ(x,y+411,16,C.ink)+circ(x+w,y+411,16,C.ink);
-  s+=text(x+38,y+474,'4 per day   ×   180 days   ×   2 years',39,C.ink,{space:-.4});
-  const filled=Math.round(36*ramp(t,q.twoYears,q.total+.73));
-  for(let i=0;i<36;i++)s+=rect(x+39+i*22,y+507,15,40,i<filled?'#648773':'#cabb99',2);
-  s+=micro(x+38,y+611,'ESTIMATE  /  ACTUAL ATTENDANCE VARIES',C.darkMute,20);
-  if(t>=q.attendance){
-    const u=ease(t,q.attendance,q.attendance+.13),sc=mix(1.22,1,u);
-    s+=group(`<rect x="-132" y="-39" width="264" height="76" rx="6" fill="#f0e7cf" stroke="#a9442e" stroke-width="6"/>`
-      +text(0,17,'PRESENT',46,'#a9442e',{weight:700,anchor:'middle',space:3}),`transform="translate(752 ${f(y+278)}) rotate(-12) scale(${f(sc)})"`);
+  for(let j=0;j<2;j++){
+    s+=guardArm(cam,j,t,pm);const hit=pm?[q.four-.14,q.reverse+.13][j]:[q.enter+.06,q.back+.35][j],n=pm?(j?3:4):j+1;
+    if(t>=hit){const [xx,y]=cam.p(...GATES[j]),x=xx+(j?-48:-40);if(inFrame(x,y)){
+      const u=ease(t,hit,hit+.15);s+=place(circle(0,0,25,'#fcf1cb',`stroke="${C.red}" stroke-width="3"`)+type(0,15,String(n),42,{anchor:'middle',fill:C.red}),x,y-54,1+.32*(1-u),-7);}}
   }
+  s+=mapBus(cam,v,pm);
+  if(pm&&t>=q.day-.12){const u=ease(t,q.day-.12,q.day+.27);
+    s+=group(type(251,573,'2 there + 2 back',57,{fill:'#3e5043',edge:'#cbd0a7',thick:3})+stroke('M243 583q154 9 369 -1','#697757',3.1),`transform="rotate(-4 490 540)" opacity="${f(u)}"`);}
   return s;
 }
-function ditchArt(cam,t){
-  if(t<q.ditch){
-    const [,y]=cam.p(0,49.0021),[x]=cam.p(-123.0673,49.0021);
-    let s=boundary(cam)+stroke(`M${f(x)} ${f(y-290)}V${f(y+315)}`,C.ink,16)+stroke(`M${f(x)} ${f(y-290)}V${f(y+315)}`,C.gold,5)
-      +stroke(`M54 ${f(y+16)}H${f(x)}`,'#e5c988',4)+pill(80,y+46,'ROOSEVELT WAY',C.ink,C.white,26,254)
-      +pin(cam,-123.0673,49.0021,'56 ST / TYEE DR',{side:1,dy:-105,wide:248,col:C.gold});
-    if(t>=q.boundary)s+=micro(99,y-114,'CANADA',C.mint,30)+pill(99,y+126,'UNITED STATES',C.ink,C.gold,26,240);
-    return s+northScale(cam);
-  }
-  const s=plate('ditch',t,q.ditch,false,'ROOSEVELT WAY    /    BORDER DETAIL');
-  const p=ease(t,q.ditch+.12,q.grass),dx=mix(565,392,p),dy=mix(828,1172,p);
-  return s+stroke(`M566 828Q501 948 ${f(dx)} ${f(dy)}`,C.gold,4,'stroke-dasharray="9 9"')
-    +(t>=q.grass?pill(170,944,'U.S.',C.ink,C.gold,27,94):'')+(t>=q.country?pill(676,866,'CANADA',C.ink,C.mint,27,142):'');
-}
-function boothArt(t){
-  let s=plate('booth',t,q.imagine,false,'GETAWAY DRIVER    /    HYPOTHETICAL');
-  if(t>=q.chase){
-    const p=ease(t,q.chase,q.queue),x=mix(145,520,p);
-    s+=stroke('M138 1112h740',C.ink,47)+stroke('M162 1112h682',C.mute,2,'stroke-dasharray="13 15"')
-      +rect(x,1097,61,30,C.gold,10)+rect(606,1097,61,30,'#a4b3a4',10)+rect(694,1097,61,30,'#a4b3a4',10);
-  }
-  if(t>=q.queue){
-    const u=ease(t,q.queue,q.queue+.17);
-    s+=group(rect(0,0,378,101,C.ink,6)+circ(40,50,14,C.red)+text(72,68,'PLEASE WAIT',43,C.white),`transform="translate(${f(128-(1-u)*36)} 893)"`);
+function receiptDesk(t,collapse=0){
+  const open=ease(t,q.sure,q.desk+.38)*(1-collapse),k=mix(1.06,.90,open),xx=mix(noteX,468,open),yy=mix(noteY,435,open);
+  const accordionStart=q.sure+.10;
+  let props=place(accordion(t,accordionStart,collapse),18,221,1.03,0)+lateSlip({circleU:1,mark:1});
+  let s=shot('desk_overhead.jpg')+place(props,xx,yy,k,-5+4*open);
+  if(t<q.short){
+    // The paper physically sweeps the red pencil and two bent clips off the desk.
+    const shove=ease(t,q.sure+.52,q.desk+.58);
+    s+=pencil(707+570*shove,1189+223*shove*shove,68+147*shove,.83);
+    for(let i=0;i<2;i++){const v=ramp(t,q.sure+.32+i*.20,q.desk+.48+i*.11);
+      s+=place(stroke('M0 12v-34q0-11 9-11t9 11v40q0 7-6 7t-6-7v-28','#6d7772',4),716+i*45+245*v,965+i*158-134*Math.sin(Math.PI*v)+143*v,.88,-40+v*212);}
   }return s;
 }
+function work(t){
+  if(t<q.show-.07){const u=ease(t,q.teacher,q.show);return teacher(t)+place(lateSlip({circleU:1}),535,1731-u*152,.74,-6-6*u);}
+  if(t<q.sure){const u=ease(t,q.show-.07,q.show+.60);
+    return shot('desk_overhead.jpg',1.09,551,928)+place(lateSlip({circleU:1,mark:u}),500,907,1.12,-7)
+      +pencil(mix(281,764,u),1124-58*u,-40,1.07);}
+  if(t<q.got+.10)return receiptDesk(t);
+  const u=ease(t,q.got+.10,q.got+.44);
+  return teacher(t,{yes:true})+place(accordion(t,q.sure,0,5),273,1375-264*u,.92,8)+place(lateSlip({excused:true}),660,1643-168*u,.72,10);
+}
+function loop(t){
+  const u=ease(t,q.short,q.short+.79),shrink=1-u;
+  if(u<1)return receiptDesk(t,u);
+  // The same desk, prop and lens as the first frame. Cut on the next spoken sentence.
+  const a=ease(t,q.short+.79,timeline.frames/timeline.fps-1/30);
+  return shot('desk_overhead.jpg')+place(lateSlip(),noteX+a*39,noteY-a*42,1.09+a*.03,-5-a*5+shrink);
+}
+const breaks={great:['and you’ve got','a great bus route.'],over:['The high school’s','over here'],teacher:['Now the teacher','wants him']};
+function caption(t,scene){
+  let g=scene.groups[0];for(const a of scene.groups)if(t>=a.start)g=a;
+  if(t>g.end+.19)return ''; // real negative space; the duck and the fold get their own beats
+  const rows=breaks[g.key]??[g.text],hi=['canada','duck','bold','four','sure','short'].includes(g.key);
+  const baseline=t>=q.sure&&t<q.short+.55?205:1452;
+  return rows.map((r,i)=>type(505,(rows.length===1?baseline:baseline-37+i*70),r,r.length>24?55:61,
+    {font:'Montserrat',weight:700,anchor:'middle',space:-1.6,fill:hi?'#ffe49a':'#fffaf0',edge:'#26322f',thick:8})).join('');
+}
 export function frameSvg(frame){
-  const t=frame/timeline.fps, scene=timeline.scenes.find(s=>t<s.end)??timeline.scenes.at(-1), id=scene.id, cam=camera(t), light=id==='line';
-  const photo=(id==='line'&&t<q.parallel)||(id==='ditch'&&t>=q.ditch)||id==='booth';
-  const bill=id==='return'&&t>=q.twoYears;
-  let s=photo||bill?rect(0,0,W,H,light?C.paper:C.ink)+rect(0,0,W,H,'url(#ruling)'):basemap(cam,light,light?ease(t,q.parallel,q.parallel+1.65):1);
-  s+=rect(0,0,W,610,`url(#${light?'day':'night'}Top)`)+rect(0,1192,W,H-1192,`url(#${light?'day':'night'}Foot)`);
-  let art='';
-  switch(id){
-  case 'hook':case 'loop':art=overviewArt(cam,t,id==='loop');break;
-  case 'point':art=pointArt(cam,t);break;
-  case 'line':art=treatyArt(cam,t);break;
-  case 'bus':art=busArt(cam,t);break;
-  case 'return':art=bill?ticket(t):busArt(cam,t,true);break;
-  case 'ditch':art=ditchArt(cam,t);break;
-  case 'booth':art=boothArt(t);break;
+  const t=frame/timeline.fps,scene=timeline.scenes.find(s=>t<s.end)??timeline.scenes.at(-1);
+  let s;switch(scene.id){
+    case 'excuse':s=opening(t);break;case 'here':s=location(t);break;case 'shortcut':s=shortcut(t);break;
+    case 'history':s=history(t);break;case 'ride':s=commute(t,false);break;case 'bell':s=commute(t,true);break;
+    case 'work':s=work(t);break;case 'loop':s=loop(t);break;default:throw new Error('Unknown scene: '+scene.id);
   }
-  // Map labels may track offscreen during fast pulls, but never paint over the VO or title.
-  s+=`<defs><clipPath id="stage"><rect x="0" y="510" width="1080" height="792"/></clipPath></defs>`+group(art,'clip-path="url(#stage)"');
-  s+=brand(light)+title(t,id,light)+transcript(t,scene,light);
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920">${defs}${s}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="1920" viewBox="0 0 1080 1920">${s}${caption(t,scene)}</svg>`;
 }

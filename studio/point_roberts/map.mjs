@@ -1,139 +1,103 @@
-// Geographic layer and journey. All shores are clipped GSHHG vectors, not a map image.
+// North-up WGS84 vector map. The shortcut is separately drawn: the bus never drives across the bay.
 import fs from 'node:fs';
 import {geoPath,geoTransform,geoClipRectangle} from 'd3-geo';
-import {C,dir,clamp,f,mix,smooth,ramp,cues as q,W,H,rect,text,micro,stroke,circ,pill,group} from './layout.mjs';
+import {dir,cues as q,W,H,C,clamp,f,mix,ease,rect,image,group,place,shape,stroke,circle,type,poly,keys} from './layout.mjs';
 
-const CY=1/Math.cos(49*Math.PI/180), lat0=49.0021;
+const CY=1/Math.cos(49*Math.PI/180);
+export const LAT=49.0021;
 const base=([lon,lat])=>[(lon+123)*1000,(49-lat)*1000*CY];
 const local=geoTransform({point(lon,lat){this.stream.point(...base([lon,lat]));}});
 const features=JSON.parse(fs.readFileSync(dir+'assets/map.geojson')).features;
-function paths(crop) {
-  const geo=crop?{stream:s=>local.stream(geoClipRectangle(...crop)(s))}:local;
-  const path=geoPath(geo).digits(2), layers={land:'',washington:'',point:'',road:''};
-  for(const a of features) layers[a.properties.layer]+=path(a)||'';
-  return layers;
+function layers(bbox){
+  const project=bbox?{stream:s=>local.stream(geoClipRectangle(...bbox)(s))}:local;
+  const path=geoPath(project).digits(2),out={land:'',washington:'',point:'',road:''};
+  for(const a of features)out[a.properties.layer]+=path(a)||'';
+  return out;
 }
-const wide=paths(null), close=paths([-209,-238,102,245]);
-// [longitude, latitude, screen-pixels per base unit, y anchor]. North is always up.
-const overview=[-122.933,49.05,2.19,893];
-const closeup=[-123.055,48.994,10.2,906];
-const locator=[-123.044,49.147,1.55,887];
-const border=[-123.0625,49.0073,13.15,864];
-const routeCam=[-122.929,49.049,2.30,905];
-const keys=[
-  [0,overview],[q.schoolDay,[-122.934,49.048,2.27,897]],
-  [q.homeWA+.35,[-122.946,49.047,2.34,902]],[q.highSchool,[-122.946,49.047,2.34,902]],
-  [q.alsoWA,overview],[q.point,overview],[q.point+.82,closeup],
-  [q.area+.5,[-123.056,48.9945,10.75,906]],[q.tip+.52,[-123.055,48.9955,10.38,908]],
-  [q.vancouver+.22,locator],[q.parallel-.01,locator],
-  [q.parallel,[-123.057,48.996,7.2,897]],[q.straight,[-123.057,48.996,8.65,897]],
-  [q.coast,[-123.057,48.993,9.18,907]],[q.watch,closeup],
-  [q.watch+.94,routeCam],[q.south,[-122.926,49.048,2.28,905]],
-  [q.bell,routeCam],[q.dayTotal+.4,overview],[q.total,overview],
-  [q.street-.01,overview],[q.street,border],[q.boundary,[-123.066,49.0052,15.4,857]],
-  [q.ditch,[-123.068,49.0032,16.7,866]],[q.queue,[-123.068,49.0032,16.7,866]],
-  [q.tomorrow-.01,border],[q.tomorrow,[-123.038,49.025,3.7,906]],[q.kids+.3,overview],[q.clocking+.5,overview]
-];
-export function camera(t) {
-  let i=0; while(i+1<keys.length&&keys[i+1][0]<=t)i++;
-  const [a,k]=keys[i],[b,l]=keys[Math.min(i+1,keys.length-1)];
-  const v=b>a?smooth(ramp(t,a,b)):0;
-  // Log interpolation keeps the zoom speed perceptually even.
-  const lon=mix(k[0],l[0],v), lat=mix(k[1],l[1],v), z=Math.exp(mix(Math.log(k[2]),Math.log(l[2]),v));
-  const [bx,by]=base([lon,lat]), tx=510-z*bx, ty=mix(k[3],l[3],v)-z*by;
-  return {lon,lat,z,tx,ty,p:(lon,lat)=>{const [x,y]=base([lon,lat]);return [x*z+tx,y*z+ty];}};
-}
-const poly=(p)=>p.map(([x,y],i)=>`${i?'L':'M'}${f(x)} ${f(y)}`).join('');
-export function basemap(cam,paper=false,cut=1) {
-  const {tx,ty,z,p}=cam, g=z>6.2&&cam.lon< -123.002?close:wide;
-  const ocean=paper?'#b6ceca':C.ocean, field=paper?'#e9dbba':'#28504d', us=paper?'#dbbc85':'#4d6558';
-  const edge=paper?'#788e84':'#8aada1';
-  const sweepX=(mix(W+5,Math.max(-10,p(-123.319,lat0)[0]),cut)-tx)/z;
-  const clipSouth=cut<1?'clip-path="url(#surveyCut)"':'';
-  let s=rect(0,0,W,H,ocean)+`<defs><path id="land" d="${g.land}"/><path id="point" d="${g.point}"/><clipPath id="surveyCut"><rect x="${f(sweepX)}" y="-1500" width="6000" height="3000"/></clipPath></defs>`;
-  s+=group(`<use xlink:href="#land" fill="none" stroke="${paper?'#a0bcb6':'#193b46'}" stroke-width="${f(34/z)}" stroke-linejoin="round"/>
-    <use xlink:href="#land" fill="none" stroke="${paper?'#a8c3bb':'#254752'}" stroke-width="${f(15/z)}" stroke-linejoin="round"/>
-    <use xlink:href="#land" fill="${field}" fill-rule="evenodd" stroke="${edge}" stroke-width="${f(2.5/z)}"/>
-    <path d="${g.washington}" fill="${us}" fill-rule="evenodd" ${clipSouth}/><path d="${g.road}" fill="none" stroke="${paper?'#aa9b7e':'#678379'}" stroke-width="${f(1.8/z)}" opacity=".59"/>
-    <use xlink:href="#point" ${clipSouth} fill="${paper?'#df8459':'#d3ad57'}" stroke="${paper?'#ae5738':'#ffe196'}" stroke-width="${f(2.6/z)}"/>`,
-    `transform="translate(${f(tx)} ${f(ty)}) scale(${z.toFixed(6)})"`);
-  // Geographic graticule stays attached to the projection while the camera moves.
-  const step=z>6?.02:.10, grid=paper?'#476a6e':'#aacdc6'; let lines='';
-  for(let i=Math.floor((cam.lon-.65)/step); i<=Math.ceil((cam.lon+.65)/step);i++){
-    const [x]=p(i*step,cam.lat); if(x>0&&x<W) lines+=`M${f(x)} 0v${H}`;
-  }
-  for(let i=Math.floor((cam.lat-.54)/step);i<=Math.ceil((cam.lat+.54)/step);i++){
-    const [,y]=p(cam.lon,i*step); if(y>0&&y<H) lines+=`M0 ${f(y)}h${W}`;
-  }
-  return s+stroke(lines,grid,1.5,'opacity=".20" stroke-dasharray="3 6"')+rect(0,0,W,H,'url(#screen)');
-}
-export function boundary(cam,fraction=1,paper=false,showLabel=true) {
-  const [gx,y]=cam.p(-123.319,lat0), left=Math.max(-10,gx), x=mix(W+5,left,clamp(fraction));
-  const d=`M${W+5} ${f(y)}H${f(x)}`, c=paper?'#ad422c':C.red;
-  return stroke(d,c,13,'opacity=".16"')+stroke(d,c,3.6)
-    +(fraction<1?circ(x,y,7,c):'')
-    +(showLabel&&fraction>.6?pill(69,y-50,'49° N',paper?'#8e3c2a':'#603e36',C.white,23,112):'');
-}
+const wide=layers(),detail=layers([-220,-256,120,260]);
 export const HOME=[-123.0626,48.9861], SCHOOL=[-122.7415,48.9929];
-const ll=[HOME,[-123.0673,48.9861],[-123.0673,lat0],[-123.0664,49.0067],[-123.0673,49.0261],[-123.0668,49.0442],[-123.0562,49.0553],[-123.0561,49.0916],[-123.0555,49.1086],[-123.0301,49.0983],[-123.0056,49.0933],[-122.9557,49.0921],[-122.8941,49.0941],[-122.8452,49.0908],[-122.8363,49.086],[-122.7995,49.0583],[-122.7686,49.0322],[-122.7585,49.018],[-122.75495,lat0],[-122.7526,48.995],[-122.7421,48.9948],SCHOOL];
-const pts=ll.map(base), lengths=[0];
-for(let i=1;i<pts.length;i++) lengths.push(lengths[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
-const stops=lengths.map(x=>x/lengths.at(-1));
-export const gate1=stops[2], gate2=stops[18];
-function routeAt(v){
-  v=clamp(v);let i=1;while(i<stops.length-1&&v>stops[i])i++;
-  const u=(v-stops[i-1])/(stops[i]-stops[i-1]);const a=pts[i-1],b=pts[i];
-  return {xy:[mix(a[0],b[0],u),mix(a[1],b[1],u)],i,angle:Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI};
+export const GATES=[[-123.0673,LAT],[-122.75495,LAT]];
+const overview=[-122.915,49.05,2.53,875],town=[-123.056,48.996,9.45,898],
+      school=[-122.758,49.003,6.45,913],canal=[-123.034,48.993,5.1,935];
+const cameras={
+  here:[[q.look,[-123.045,49.133,1.65,887]],[q.point+.56,town],[q.over-.26,[-123.057,48.996,9.92,897]],
+        [q.over+.74,school],[q.blaine+.35,school],[q.wa+.55,overview]],
+  shortcut:[[q.across,overview],[q.great-.18,[-122.917,49.029,2.52,900]],[q.great+.8,canal],[q.duck,[-123.026,48.992,6.65,899]]],
+  history:[[q.year,[-123.031,49.01,5.82,922]],[q.drew,[-123.046,49.005,7.09,912]],
+           [q.see,[-123.056,48.995,8.85,915]],[q.american+.48,[-123.058,48.991,10.2,885]]],
+  ride:[[q.bus,town],[q.enter+.06,[-123.047,49.012,6.68,930]],[q.around+.3,overview],
+        [q.back+.32,[-122.92,49.049,2.53,863]],[q.two,school],[q.first,[-122.747,48.997,8.4,907]]],
+  bell:[[q.bell,school],[q.reverse+.48,overview],[q.four,[-122.932,49.045,2.44,887]],[q.day+.48,overview]]
+};
+export function camera(t,scene){
+  const ks=cameras[scene];let i=0;while(i+1<ks.length&&t>=ks[i+1][0])i++;
+  const [a,k]=ks[i],[b,l]=ks[Math.min(i+1,ks.length-1)],u=a===b?0:ease(t,a,b);
+  const lon=mix(k[0],l[0],u),lat=mix(k[1],l[1],u),z=Math.exp(mix(Math.log(k[2]),Math.log(l[2]),u));
+  const [bx,by]=base([lon,lat]),tx=495-bx*z,ty=mix(k[3],l[3],u)-by*z;
+  const screen=([x,y])=>[tx+x*z,ty+y*z];
+  return {lon,lat,z,tx,ty,screen,p:(...ll)=>screen(base(ll)),tr:`translate(${f(tx)} ${f(ty)}) scale(${z.toFixed(6)})`};
 }
-export function routeFraction(t) {
-  const ks=[[q.watch,0],[q.north+.05,gate1],[q.bay,.37],[q.south,.77],[q.south+.76,gate2],[q.miles,1],
-    [q.bell,1],[q.reverse-.05,gate2],[q.reverse+.78,.34],[q.dayTotal-.04,gate1],[q.dayTotal+.25,0]];
-  let i=0; while(i+1<ks.length&&ks[i+1][0]<=t)i++;
-  const [a,v]=ks[i],[b,w]=ks[Math.min(i+1,ks.length-1)];return b>a?mix(v,w,ramp(t,a,b)):v;
-}
-export function busIcon(x,y,angle,scale=1) {
-  return group(rect(-29,-15,58,30,C.ink,8)+rect(-25,-12,51,24,C.gold,6)
-    +rect(11,-10,6,20,'#30535a',2)+rect(-19,-8,24,3,'#ab8133',1)+rect(-19,5,24,3,'#ab8133',1)
-    +rect(-15,-3,10,6,'#fff0b5',2)+rect(22,-9,3,4,C.white,1)+rect(22,5,3,4,C.white,1),
-    `transform="translate(${f(x)} ${f(y)}) rotate(${f(angle)}) scale(${scale})"`);
-}
-export function route(cam,t,v,{reverse=false,icon=true,ghostOnly=false}={}) {
-  const project=([x,y])=>[cam.tx+x*cam.z,cam.ty+y*cam.z];
-  const all=pts.map(project), pos=routeAt(v), xy=project(pos.xy);
-  const trail=reverse?[xy,...all.slice(pos.i)]:[...all.slice(0,pos.i),xy];
-  const d=poly(all), cut=poly(trail);
-  let s=stroke(d,C.ink,11,'opacity=".76"')+stroke(d,'#d8e1ce',3.2,`stroke-dasharray="7 11" stroke-dashoffset="${f(-t*14)}" opacity=".84"`);
-  if(!ghostOnly)s+=stroke(cut,C.gold,14,'opacity=".20"')+stroke(cut,C.gold,6);
-  // Direction markers travel on the vector path; the afternoon really runs backward.
-  for(const at of [.24,.53,.76]){
-    const a=routeAt(at),[x,y]=project(a.xy);
-    if(!ghostOnly&&(reverse?at>v+.035:at<v-.035))s+=group(stroke('M-6 -6l7 6-7 6',C.ink,7)+stroke('M-6 -6l7 6-7 6',C.gold,3.5),`transform="translate(${f(x)} ${f(y)}) rotate(${f(a.angle+(reverse?180:0))})"`);
+function waves(t,cam,paper){
+  let d='';
+  // A few tide strokes in the watercolour. Land is painted over them.
+  const delta=cam.z>4?.026:.067;
+  for(let i=Math.floor((cam.lon-.34)/delta);i<Math.ceil((cam.lon+.34)/delta);i++)for(let j=Math.floor((cam.lat-.42)/delta);j<Math.ceil((cam.lat+.42)/delta);j++){
+    const seed=Math.sin(i*12.98+j*43.17)*43758,off=seed-Math.floor(seed);
+    const [x,y]=cam.p((i+off*.7)*delta,(j+(i%2)*.21)*delta);
+    if(x < -65||x>W+10||y< -20||y>H+20)continue;
+    const a=f(x+4*Math.sin(.8*t+off*11)),b=f(y),w=12+off*16;
+    d+=`M${a} ${b}q${f(w*.5)} 5 ${f(w)} 0q11 5 21 1`;
   }
-  const mark=(p,col)=>circ(...p,10,C.ink,`stroke="${col}" stroke-width="4"`);
-  s+=mark(all[0],C.gold)+mark(all.at(-1),C.mint);
-  if(icon)s+=busIcon(...xy,pos.angle+(reverse?180:0),1.13);
-  return s;
+  return stroke(d,paper?'#638887':'#c1dcd2',1.8,`opacity="${paper?.4:.57}"`);
 }
-export function pin(cam,lon,lat,txt,{side=1,dy=54,col=C.gold,wide,alpha=1}={}) {
-  const [x,y]=cam.p(lon,lat), w=wide??(txt.length*15+35), endX=clamp(x+side*32,64,904), endY=y+dy;
-  const boxX=clamp(endX-(side<0?w:0),65,914-w), attach=clamp(endX,boxX+10,boxX+w-10);
-  return group(stroke(`M${f(x)} ${f(y)}L${f(attach)} ${f(endY)}`,C.ink,6)+stroke(`M${f(x)} ${f(y)}L${f(attach)} ${f(endY)}`,col,2.5)
-    +circ(x,y,8,C.ink,`stroke="${col}" stroke-width="3"`)+pill(boxX,endY-20,txt,C.ink,col,24,w),`opacity="${f(alpha)}"`);
+export function basemap(cam,t,{paper=false,cut=1}={}){
+  const {z}=cam,g=z>6&&cam.lon< -123.0?detail:wide;
+  const land=paper?'#dfd3a8':'#a6b787',us=paper?'#efca84':'#d9bb78',tip=paper?'#ec9c58':'#f8c64c';
+  const shore=paper?'#465b57':'#365951',end=mix(W+10,Math.max(-15,cam.p(-123.319,LAT)[0]),cut);
+  let s=`<defs><path id="land" d="${g.land}"/><path id="us" d="${g.washington}"/><path id="tip" d="${g.point}"/>
+    <linearGradient id="water" x2=".35" y2="1"><stop stop-color="${paper?'#e6e5cf':'#87bbaf'}"/><stop offset=".42" stop-color="${paper?'#c1d7ca':'#70a79e'}"/><stop offset="1" stop-color="${paper?'#90b9b5':'#417d84'}"/></linearGradient>
+    <clipPath id="newUS"><rect x="${f((end-cam.tx)/z)}" y="-1000" width="5000" height="3000"/></clipPath>
+    <pattern id="wash" width="560" height="560" patternUnits="userSpaceOnUse" patternTransform="translate(${f(cam.tx*.17)} ${f(cam.ty*.17)})">${image('pigment.png',0,0,560,560)}</pattern></defs>`;
+  s+=rect(0,0,W,H,'url(#water)')+waves(t,cam,paper);
+  const use=(id,fill,attr='')=>`<use xlink:href="#${id}" fill="${fill}" fill-rule="evenodd" ${attr}/>`;
+  const clip=cut<1?'clip-path="url(#newUS)"':'';
+  s+=group(use('land','none',`stroke="${paper?'#7e9e94':'#457f80'}" stroke-width="${f(32/z)}" opacity=".45"`)
+    +use('land','none',`stroke="${paper?'#d7e3d4':'#bed7bc'}" stroke-width="${f(17/z)}" opacity=".8"`)
+    +use('land',shore,`transform="translate(${f(2/z)} ${f(6/z)})"`)
+    +use('land',land,`stroke="${shore}" stroke-width="${f(2.1/z)}"`)+use('us',us,clip)
+    +use('tip',tip,clip)+stroke(g.road,paper?'#918c6c':'#667c67',2.05/z,'opacity=".58"'),`transform="${cam.tr}"`);
+  return s+rect(0,0,W,H,'url(#wash)',0,paper?.39:.46);
 }
-export function routeLabels(cam,{home='POINT ROBERTS',school='BLAINE',alpha=1}={}) {
-  const [bx,by]=cam.p(-122.909,49.039);
-  return group(text(bx,by,'Boundary Bay',31,'#b3d1ce',{space:1,anchor:'middle'})
-    +pin(cam,...HOME,home,{side:1,dy:74,wide:home.length>14?252:208})
-    +pin(cam,...SCHOOL,school,{side:-1,dy:66,wide:school.length>9?230:132,col:C.mint}),`opacity="${f(alpha)}"`);
+export function borderLine(cam,u=1,{ink='#ae4b38',label=false}={}){
+  const [x,y]=cam.p(-123.319,LAT),edge=mix(W+10,Math.max(-15,x),u),d=`M${W+10} ${f(y)}H${f(edge)}`;
+  return stroke(d,'#fff2d1',7,'opacity=".76"')+stroke(d,ink,3.8)+(label&&u>.80?type(62,y-16,'49° N',38,{fill:ink,edge:'#e5dec6',thick:3}):'');
 }
-export function northScale(cam,paper=false) {
-  const col=paper?C.darkMute:C.mute, km=cam.z>5?1:5;
-  const w=km*1000/(111.195/CY)*cam.z;
-  // 1000 base units = one longitude degree at 49° N.
-  return group(stroke(`M70 1234v8h${f(w)}v-8`,col,2)+micro(70,1271,`${km} KM`,col,20)
-    +stroke('M991 1215v-34m-8 11 8-12 8 12',col,2.5)+text(991,1171,'N',23,col,{anchor:'middle'}),'opacity=".88"');
+export function tipEdge(cam,col=C.red,fill='none',width=4){return group(`<use xlink:href="#tip" fill="${fill}" stroke="${col}" stroke-width="${f(width/cam.z)}"/>`,`transform="${cam.tr}"`);}
+
+const ll=[HOME,[-123.0673,48.9861],GATES[0],[-123.0664,49.0067],[-123.0673,49.0261],[-123.0668,49.0442],[-123.0562,49.0553],[-123.0561,49.0916],[-123.0555,49.1086],[-123.0301,49.0983],[-123.0056,49.0933],[-122.9557,49.0921],[-122.8941,49.0941],[-122.8452,49.0908],[-122.8363,49.086],[-122.7995,49.0583],[-122.7686,49.0322],[-122.7585,49.018],GATES[1],[-122.7526,48.995],[-122.7421,48.9948],SCHOOL];
+const pts=ll.map(base),cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+const dist=cum.map(x=>x/cum.at(-1));
+export function routeProgress(t){return keys(t,[[q.bus,0],[q.enter+.06,dist[2]],[q.around,.31],[q.back,.76],[q.back+.35,dist[18]],[q.two,1],
+  [q.reverse-.12,1],[q.reverse+.13,dist[18]],[q.reverse+.80,.61],[q.four-.14,dist[2]],[q.four+.12,0]]);}
+export function position(cam,v){v=clamp(v);let i=1;while(i<dist.length-1&&v>dist[i])i++;
+  const u=(v-dist[i-1])/(dist[i]-dist[i-1]),a=pts[i-1],b=pts[i];return {xy:cam.screen([mix(a[0],b[0],u),mix(a[1],b[1],u)]),i};}
+export function road(cam,v,pm){
+  const arr=pts.map(cam.screen),pos=position(cam,v),trail=pm?[pos.xy,...arr.slice(pos.i)]:[...arr.slice(0,pos.i),pos.xy];
+  return stroke(poly(arr),'#556b61',4,'stroke-dasharray="8 12" opacity=".65"')+stroke(poly(trail),'#fff8d7',14)+stroke(poly(trail),pm?'#336581':'#b45236',7.8);
 }
-export function pointOutline(cam,paper=false){
-  return group(`<use xlink:href="#point" fill="none" stroke="${paper?'#ab402a':C.gold}" stroke-width="${f(5/cam.z)}"/>`,
-    `transform="translate(${f(cam.tx)} ${f(cam.ty)}) scale(${cam.z.toFixed(6)})"`);
+export function mapBus(cam,v,pm,magnify=1){
+  const [x,y]=position(cam,v).xy, a=position(cam,v-.009).xy,b=position(cam,v+.009).xy;
+  const angle=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI+(pm?180:0),k=cam.z>5?1.35:1.08;
+  let s=shape('M-42 -17Q-48 -14 -47 -8v19q0 8 9 8h61l7 -5 13 -1q5 -1 6 -6V-7q-2 -7 -11 -7l-9 -3z','#322f2a');
+  s+=rect(-42,-14,68,28,'#f8be3c',5)+rect(24,-11,21,22,'#e9ad32',5)+rect(13,-13,9,26,'#38575a',2)
+    +rect(-38,-10,47,20,'#f9d576',3)+stroke('M-37 -11h48m-48 22H11','#855d2b',2.1)+rect(-20,-6,12,12,'#f4e2a5',2)
+    +rect(40,-9,4,5,'#fff2b1',1)+rect(40,4,4,5,'#fff2b1',1)+rect(-44,-11,3,6,'#ae452e',1);
+  return place(s,x,y,k*magnify,angle);
+}
+export function guardArm(cam,which,t,pm){
+  const [x,y]=cam.p(...GATES[which]);const hit=pm?[q.four-.14,q.reverse+.13][which]:[q.enter+.06,q.back+.35][which];
+  const rise=ease(t,hit-.28,hit+.03)*(1-ease(t,hit+.29,hit+.63));
+  const pivot=which?19:-20,side=which?-1:1;
+  const bar=group(stroke('M0 0h53','#443c35',13)+stroke('M0 -1h53','#fff3d4',9)+stroke('M8 -1h8m9 0h8m10 0h7','#b54c38',9),`transform="scale(${side} 1) rotate(${-74*rise})"`);
+  return place(circle(pivot,0,9,'#594e3a')+group(bar,`transform="translate(${pivot} 0)"`),x,y,cam.z>5?1.2:.9);
 }

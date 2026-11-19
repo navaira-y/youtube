@@ -36,6 +36,8 @@ function checkVideo(file,n,withAudio=false){
     throw new Error(`Frame verification failed: ${file}`);
   if(withAudio&&(a?.codec_name!=='aac'||a.channels!==2||Math.abs(Number(a.duration)-duration)>.05||Math.abs(Number(format.duration)-duration)>.05))
     throw new Error(`Master audio or duration mismatch: ${file}`);
+  if(withAudio&&[v.color_space,v.color_transfer,v.color_primaries].some(tag=>tag!=='bt709'))
+    throw new Error(`Incomplete master color signaling: ${file}`);
 }
 async function segment(start,end,out){
   if(!(Number.isInteger(start)&&Number.isInteger(end)&&0<=start&&start<end&&end<=frames))throw new Error('Invalid segment');
@@ -58,9 +60,10 @@ async function segment(start,end,out){
 }
 function signature(){
   const hash=createHash('sha256').update(process.version);
-  for(const f of [self,...['art','layout','map'].map(n=>path.join(studio,`point_roberts/${n}.mjs`)),
+  const art=fs.readdirSync(dir+'assets').filter(n=>/\.(jpg|png|geojson)$/.test(n)).sort();
+  for(const f of [self,...['art','layout','map','props'].map(n=>path.join(studio,`point_roberts/${n}.mjs`)),
     path.join(studio,'package-lock.json'),dir+'timeline.json',...fontPaths,
-    ...['map.geojson','doc_border_booth.jpg','doc_border_ditch.jpg','doc_treaty_1846.jpg'].map(n=>dir+'assets/'+n)])hash.update(fs.readFileSync(f));
+    ...art.map(n=>dir+'assets/'+n)])hash.update(fs.readFileSync(f));
   return hash.digest('hex').slice(0,20);
 }
 function master(){
@@ -87,14 +90,17 @@ function master(){
   try{
     run(ff,['-nostdin','-v','error','-y','-threads','1','-filter_threads','1','-f','concat','-safe','1','-i',path.join(cache,'segments.ffconcat'),
       '-threads','1','-i',audio,'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-threads:a','1','-ar','48000',
-      '-t',duration.toFixed(6),'-movflags','+faststart','-metadata','title=Four border crossings. One school day. | Odd State Out',tmp]);
+      '-bsf:v','h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0',
+      '-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
+      '-t',duration.toFixed(6),'-movflags','+faststart+write_colr','-metadata','title=My bus got stuck in Canada | Point Roberts, Washington | Odd State Out',tmp]);
     checkVideo(tmp,frames,true);fs.renameSync(tmp,dir+'final_short.mp4');
   }finally{fs.rmSync(tmp,{force:true});}
   console.log(`Ready: ${dir}final_short.mp4`);
 }
 const [action,...args]=process.argv.slice(2);
 try{
-  if(action==='--segment')await segment(Number(args[0]),Number(args[1]),args[2]);
+  if(action==='--cache-key')console.log(signature());
+  else if(action==='--segment')await segment(Number(args[0]),Number(args[1]),args[2]);
   else if(action==='--still'){
     const i=Math.round(Number(args[0])*fps);
     if(!Number.isInteger(i)||i<0||i>=frames||!args[1]?.endsWith('.png'))throw new Error('Use --still SECONDS output.png (within the cut)');

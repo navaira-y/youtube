@@ -1,21 +1,21 @@
-# Odd State Out · upload card 002
+# Odd State Out · Point Roberts
 
-**Master:** `final_short.mp4` · **Captions:** `captions.srt` (English) · **Cover reference:** `poster.jpg`
+**Upload:** `final_short.mp4` · `captions.srt` (English) · `poster.jpg` (frame reference)
 
-**Title:** Why This Washington School Bus Crosses the Border 4 Times a Day
+**Title:** Why This Washington School Bus Has to Go Through Canada
 
 **Description:**
 
-Point Roberts, Washington → British Columbia → Blaine, Washington. Same state at both ends. The weird part of this school commute is the country in the middle.
+“My bus got stuck in Canada” sounds like a terrible excuse for being late to algebra. Then you look at the map: Point Roberts, Washington → British Columbia → Blaine, Washington. And that’s just the morning ride.
 
-Route shown schematically. Historical and street-level cutaways are illustrations. Shoreline: GSHHG / Basemap; roads: Natural Earth.
+The late slip and customs scene are fictional sketches. The shoreline is real; the bus route is schematic. Map: GSHHG / Basemap and Natural Earth. Synthetic narration: Kyutai Pocket TTS via PocketTTS-RAVEN.
 
-#WashingtonState #PointRoberts #USGeography
+#PointRoberts #WashingtonState #USGeography
 
-**Pinned comment:** Both stops are in Washington. Would you call this a local bus route or an international one?
+**Pinned comment:** You’re the algebra teacher. The late slip just says “Canada.” Are you signing it?
 
-**Cover pick in the Shorts editor:** the opening map with **4 crossings. / 1 school day.** Keep the gold peninsula and the far-side school pin in the crop. Don’t lead with an anonymous customs booth.
+**Cover:** the first desk shot. Keep **Algebra / late slip** and **Canada.** in the crop. The title supplies the geography; the cover supplies the joke.
 
-**Producer checks before publishing:** English (US); check the altered/synthetic-content disclosure for the realistic illustrative inserts. Preview once on mute to read the route, then twice with sound for “American kids, clocking / four border crossings.” No spoken subscription request and no extra end card. Factual sourcing and estimate assumptions are in `script_and_storyboard.md`.
+**Before publish:** listen for the cut from “Or, the short version” to “My bus got stuck in Canada.” Watch once on mute for the duck and the fold-out. The teacher, bay illustration and student excuse are dramatized, not documentary footage; review the platform’s synthetic-content disclosure as appropriate. The school-run sources are in `script_and_storyboard.md`.
 
-**After release:** Compare the opening swipe-away rate and retention at the 1846 cut (~13 s), the tally (~35 s), and the loop (~54 s) against the Michigan short. If viewers drop during the history beat, test a shorter pen insert before changing the hook. Check geography and subscribers gained separately; neither RPM nor a particular audience mix is a guaranteed outcome of this edit.
+**After publish:** compare viewed-vs-swiped and the opening retention against Michigan. Check for a dip between the duck and the ruler, and whether viewers stay through the paper reveal. Check the actual country mix in Analytics rather than treating a US subject as a guarantee of audience, RPM or monetization.
