@@ -1,0 +1,62 @@
+[
+ {
+  "t": 0.0,
+  "section": "curious",
+  "dur": 31.72
+ },
+ {
+  "t": 34.12,
+  "section": "curious",
+  "dur": 42.12
+ },
+ {
+  "t": 76.64,
+  "section": "night",
+  "dur": 59.44
+ },
+ {
+  "t": 136.48,
+  "section": "playful",
+  "dur": 41.52
+ },
+ {
+  "t": 178.4,
+  "section": "playful",
+  "dur": 40.28
+ },
+ {
+  "t": 219.08,
+  "section": "playful",
+  "dur": 37.72
+ },
+ {
+  "t": 257.2,
+  "section": "tension",
+  "dur": 46.72
+ },
+ {
+  "t": 304.32,
+  "section": "tension",
+  "dur": 40.04
+ },
+ {
+  "t": 344.76,
+  "section": "warm",
+  "dur": 39.96
+ },
+ {
+  "t": 385.12,
+  "section": "upbeat",
+  "dur": 41.88
+ },
+ {
+  "t": 427.4,
+  "section": "chaos",
+  "dur": 47.92
+ },
+ {
+  "t": 475.72,
+  "section": "resolve",
+  "dur": 43.76
+ }
+]
