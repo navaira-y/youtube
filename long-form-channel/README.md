@@ -43,3 +43,6 @@
 - 2026-12-18 — Pipeline bugs fixed & verified: RGBA title crash, mouth resample, blink cache, burst cache, main guard; preview QA green (40.00s, zero green px)
 - 2026-12-18 — Sandbox restart lost tools/2bg/2VO → recovered + committed `2048f5e`; **rule: commit after every milestone**
 - 2026-12-18 — EP01 full render launched (16,020 frames @ ~6 fps ≈ 45 min); EP02 script drafted; 2 thumbnails + metadata done
+- 2026-12-18 — **USER REJECTION (v1): EP01 looks like a slideshow of layered cutouts; mouths misplaced.** Pivot mandated: real character animation (rigged, full-body acting, accurate lip-sync, camera work). Cutout/overlay approach permanently retired.
+- 2026-12-18 — **Pipeline v2 built:** `tools/anim.py` = procedural 2D rig engine (skeletons + IK, faces drawn in head-local coords so mouths can never detach, viseme lip-sync from VO envelope, keyframe easing, blink scheduler, camera keys, particle FX, squash/stretch); `tools/film.py` = 12-scene EP01 direction (props, sitters, wolf avatar, chat bubbles, crowd, punch-in zooms, flashes/shakes); flat-style bg set (8 images) matches character style. Validated via `anim_test.mp4` (EP02 milk-tray gag: grab → throw → particles → crash zoom).
+- 2026-12-18 — EP01 v2 full re-render launched (16,020 frames @ 4.9 fps ≈ 53 min) → `ep01_final_v2.mp4`

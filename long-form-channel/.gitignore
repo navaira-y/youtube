@@ -1,2 +1,3 @@
-# Master renders exceed GitHub 100MB limit — only *_web.mp4 goes to git
-05-production/*/output/*_final.mp4
+# Master renders exceed GitHub 100MB — only *_web.mp4 goes to git
+05-production/*/output/*_final*.mp4
+!05-production/*/output/*_web*.mp4
