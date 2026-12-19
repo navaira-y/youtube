@@ -164,6 +164,17 @@ def p_phone(d, x, y, ang=0, glow=False, lines=True, screen=None):
         # crayon squiggles
         line(d, (x - 14, y + 26), (x - 2, y + 32), (255, 140, 90), 4)
         line(d, (x - 2, y + 32), (x + 12, y + 24), (120, 200, 140), 4)
+    elif screen == "clip":
+        # A recognisable live-stream player, not generic phone filler.
+        d.ellipse([(x - 13) * SS, (y - 30) * SS, (x - 5) * SS, (y - 22) * SS],
+                  fill=(238, 75, 82))
+        d.polygon([((x - 2) * SS, (y - 34) * SS), ((x + 10) * SS, y * SS),
+                   ((x - 2) * SS, (y + 34) * SS)], fill=(65, 115, 150))
+        for i, height in enumerate((8, 18, 12, 25, 10)):
+            bx = x - 14 + i * 7
+            d.rounded_rectangle([(bx) * SS, (y + 24 - height / 2) * SS,
+                                 (bx + 4) * SS, (y + 24 + height / 2) * SS],
+                                radius=2 * SS, fill=(65, 115, 150))
     elif lines:
         for i in range(4):
             ly = y - 26 + i * 15
@@ -215,22 +226,33 @@ def p_hud(d, x, y, w, frac):
                          (x - w / 2 + 7 + fw) * SS, (y + 9) * SS],
                         radius=5 * SS, fill=col)
 
-def p_crowd(d, t, seed=5):
-    """Background eavesdropper students (feet planted on the floor)."""
+def p_crowd(d, t, seed=5, lean_in=0.0):
+    """Four background students eavesdrop; their gaze and lean point at the secret."""
     r = random.Random(seed)
     for i in range(4):
         x = 340 + i * 540 + r.randint(-30, 30)
-        lean = math.sin(t * 1.4 + i) * 6
-        head_c = (600 + lean, )
-        # body
+        direction = 1 if x < 1215 else -1
+        lean = direction * 20 * clamp(lean_in, 0, 1) + math.sin(t * 1.4 + i) * 5
+        hx = x + lean
+        # Body stays planted while the neck/head crane toward the whisper.
         d.rounded_rectangle([(x - 50) * SS, 640 * SS, (x + 50) * SS, 1014 * SS],
                             radius=26 * SS, fill=(84, 96, 124), outline=OUT, width=int(5 * SS))
-        # head
-        d.ellipse([(x - 42) * SS, 548 * SS, (x + 42) * SS, 638 * SS],
+        line(d, (x, 640), (hx, 628), (40, 48, 66), 12)
+        # head + cap
+        d.ellipse([(hx - 42) * SS, 548 * SS, (hx + 42) * SS, 638 * SS],
                   fill=(233, 196, 158), outline=OUT, width=int(5 * SS))
-        # hair cap
-        d.pieslice([(x - 44) * SS, 540 * SS, (x + 44) * SS, 632 * SS],
+        d.pieslice([(hx - 44) * SS, 540 * SS, (hx + 44) * SS, 632 * SS],
                    180, 360, fill=(52, 48, 46), outline=OUT, width=int(4 * SS))
+        # tiny sideways eyes: the whisper has acquired an audience.
+        eye_y = 594
+        for ex in (hx - 15, hx + 7):
+            d.ellipse([(ex - 5) * SS, (eye_y - 4) * SS, (ex + 5) * SS, (eye_y + 5) * SS],
+                      fill=(248, 241, 224), outline=OUT, width=int(2 * SS))
+            pupil = ex + direction * 2
+            d.ellipse([(pupil - 2) * SS, (eye_y - 1) * SS,
+                       (pupil + 2) * SS, (eye_y + 3) * SS], fill=OUT)
+        d.arc([(hx - 9) * SS, 605 * SS, (hx + 9) * SS, 618 * SS],
+              0, 180, fill=(105, 56, 52), width=int(3 * SS))
 
 def p_chair(d, x, ground):
     d.rounded_rectangle([(x - 70) * SS, (ground - 210) * SS, (x + 70) * SS, (ground - 150) * SS],
@@ -364,7 +386,7 @@ SHOTS.append(dict(
          (33.5, dict(cx=1210, cy=740, zoom=1.46), "out"),
          (37.0, dict(cx=1210, cy=755, zoom=1.36), "io"),
          (41.9, dict(cx=1215, cy=760, zoom=1.30), "lin")],
-    back=[(0, 42, lambda d, t: p_crowd(d, t))],
+    back=[(0, 42, lambda d, t: p_crowd(d, t, lean_in=0.78))],
     front=[], actors=[_you4, _sam4],
 ))
 

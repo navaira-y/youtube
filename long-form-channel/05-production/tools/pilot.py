@@ -25,6 +25,7 @@ from film import (build, sit, stand, A, dm, p_crowd, p_phone, BG_CACHE, bg_world
 VO_DIR = os.path.join(D.EP, "vo", "v2")
 OUT_MP4 = os.path.join(D.EP, "output", "pilot_s4.mp4")
 SCENE_DUR = 41.92
+TOTAL = [SCENE_DUR]  # mutable holder, set by main()
 SCENE_T0 = D.SCENES[3]["t0"]  # 136.48
 
 # ---------------------------------------------------------------- audio plan
@@ -120,7 +121,7 @@ def pilot_audio(vo, total):
     crash = rnd.randn(len(t_c)) * np.exp(-t_c * 6)
     crash = np.convolve(crash, np.ones(3) / 3, mode="same")
 
-    cue = {c["file"]: c for c in PLAN_CUES}
+    cue = PLAN_CUES
     add(cue["s4_sam1.wav"]["t0"], pop, 0.55)
     add(cue["s4_sam3.wav"]["t0"] - 0.55, riser, 0.4)
     add(cue["s4_you2.wav"]["t0"], crash, 0.45)
@@ -200,7 +201,7 @@ def shot_from_cues(cues):
         (C["s4_sam2.wav"]["t0"] + 0.4, dict(cx=1390, cy=745, zoom=1.50), "lin"),
         (C["s4_n4.wav"]["t0"], dict(cx=1215, cy=755, zoom=1.26), "out"),           # pull wide for cry
         (T("s4_you2.wav", 1.4), dict(cx=1215, cy=752, zoom=1.34), "io"),
-        (SCENE_DUR, dict(cx=1212, cy=756, zoom=1.30), "lin"),
+        (TOTAL[0], dict(cx=1212, cy=756, zoom=1.30), "lin"),
     ]
     return you, sam, cam
 
@@ -215,15 +216,16 @@ def speaker_at(cues, t):
 LIP_CACHE = {}
 def lip_of(fname):
     if fname not in LIP_CACHE:
-        LIP_CACHE[fname] = LipSync(os.path.join(VO_DIR, fname))
+        path = os.path.join(VO_DIR, fname)
+        LIP_CACHE[fname] = LipSync(path) if os.path.exists(path) else None
     return LIP_CACHE[fname]
 
 # ---------------------------------------------------------------- render
 
 def make_render(cues, total):
     you, sam, cam = shot_from_cues(cues)
-    blink_you = film.blks(11, SCENE_DUR)
-    blink_sam = film.blks(12, SCENE_DUR)
+    blink_you = film.blks(11, TOTAL[0])
+    blink_sam = film.blks(12, TOTAL[0])
     world_bg = bg_world("hallway", None)
 
     def render(t):
@@ -231,17 +233,17 @@ def make_render(cues, total):
         d = ImageDraw.Draw(world, "RGBA")
         # back: eavesdroppers (lean toward the shout)
         excitement = 1.0 if t > (cues[-1]["t0"] - 0.8) else 0.0
-        p_crowd(d, t + excitement * 3, seed=11)
+        p_crowd(d, t + excitement * 3, seed=11, lean_in=0.78)
 
         cue = speaker_at(cues, t)
 
-        p_you = copy.deepcopy(you.at(t))
-        p_sam = copy.deepcopy(sam.at(t))
+        p_you = copy.deepcopy(you["track"].at(t))
+        p_sam = copy.deepcopy(sam["track"].at(t))
         for p, key, blinks in ((p_you, "you", blink_you), (p_sam, "sam", blink_sam)):
             face = dict(p["face"])
             # per-speaker mouth routing
-            if cue and cue["speaker"] == key:
-                lip = lip_of(cue["file"])
+            lip = lip_of(cue["file"]) if cue else None
+            if cue and cue["speaker"] == key and lip is not None:
                 o, s = lip.at(t - cue["t0"])
                 kf = face["mouth"]
                 face["mouth"] = kf if kf[1] >= 0.5 else (s, max(o, kf[1] * 0.5))
@@ -254,6 +256,14 @@ def make_render(cues, total):
             p["face"] = face
         draw_character(world, "you", p_you, t, blink_times=[b for b in blink_you])
         draw_character(world, "sam", p_sam, t, blink_times=[b for b in blink_sam])
+
+        # The phone appears only when YOU actually plays the evidence clip;
+        # tiny wrist-led bob and screen glow keep this prop alive in the shot.
+        if cue and cue["file"] == "s4_n2.wav" and t >= cue["t0"] + 1.55:
+            phone_x = 1180 + 3 * math.sin(t * 3.2)
+            phone_y = 800 + 3 * math.sin(t * 2.4)
+            p_phone(d, phone_x, phone_y, ang=5 + 2 * math.sin(t * 2.1),
+                    glow=True, lines=False, screen="clip")
 
         cam_s = cam_at(cam, t)
         shake = (0.0, 0.0)
@@ -272,15 +282,55 @@ def make_render(cues, total):
         arr = np.asarray(out).astype(np.float32) * D.vignette()
         out = Image.fromarray(np.clip(arr, 0, 255).astype("uint8"))
 
-        # caption for active line (split long ones in half)
+        # Large, centered two-line captions; keep the full line inside the safe area.
         if cue:
             txt = caption_for(cue, t)
             if txt:
-                dd = ImageDraw.Draw(out)
-                D.draw_caption(out, txt)
+                draw_pilot_caption(out, txt)
         return out
 
     return render, cam
+
+
+def draw_pilot_caption(frame, text):
+    """Wrap captions to the 16:9 safe area rather than letting long lines clip."""
+    draw = ImageDraw.Draw(frame)
+    font = D.F_CAP
+    max_width = W - 180
+    words = text.split()
+    lines, current = [], ""
+    for word in words:
+        candidate = (current + " " + word).strip()
+        if current and draw.textbbox((0, 0), candidate, font=font)[2] > max_width:
+            lines.append(current)
+            current = word
+        else:
+            current = candidate
+    if current:
+        lines.append(current)
+    # Keep captions to a maximum of two lines, scaling only if an exceptionally
+    # long source line is introduced later.
+    if len(lines) > 2:
+        font = D.font(38)
+        max_width = W - 120
+        lines, current = [], ""
+        for word in words:
+            candidate = (current + " " + word).strip()
+            if current and draw.textbbox((0, 0), candidate, font=font)[2] > max_width:
+                lines.append(current)
+                current = word
+            else:
+                current = candidate
+        if current:
+            lines.append(current)
+    line_height = 54
+    y0 = H - 108 - line_height * (len(lines) - 1)
+    for index, line in enumerate(lines):
+        bbox = draw.textbbox((0, 0), line, font=font, stroke_width=3)
+        x = (W - (bbox[2] - bbox[0])) // 2
+        y = y0 + index * line_height
+        draw.text((x, y), line, font=font, fill=D.CREAM,
+                  stroke_width=3, stroke_fill=D.INK)
 
 def cam_at(cam_keys, t):
     ks = cam_keys
@@ -320,6 +370,7 @@ def caption_for(cue, t):
 def main():
     global PLAN_CUES
     vo, cues, total = assemble()
+    TOTAL[0] = total
     PLAN_CUES = {c["file"]: c for c in cues}
     for c in cues:
         print(f"  {c['file']:14s} {c['speaker']:5s} {c['t0']:6.2f} -> {c['t1']:6.2f}")

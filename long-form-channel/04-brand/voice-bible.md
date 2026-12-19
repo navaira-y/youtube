@@ -5,9 +5,9 @@
 | Character | voice_id | Identity | Delivery direction |
 |---|---|---|---|
 | NARRATOR / YOU (on-screen teen) | **voice-04** (locked by user) | young ~25, energetic, bright | High-energy story voice; snappy, conspiratorial, leans into punchlines. When YOU speaks as a character, SAME voice but more physical/urgent than narration. |
-| SAM (best friend) | pending audition | teen, fast-talker, loyal gremlin energy | Runs on excitement; asks questions like accusations; reactions bigger than words; slightly raspy when loud. |
-| MR. HARLOW (secret gamer teacher) | pending audition | deep, stern, deadpan authority with buried warmth | Speaks in complete sentences like he's grading you; disappointment is a vocal texture; when he breaks character (laughing/gaming), it should feel like a dam cracking. |
-| MOM | pending audition | warm, dry, unimpressed | Says more with "mm-hmm" than monologues; deadpan delivery of the killer line; never raises her voice — the sarcasm IS the volume. |
+| SAM (best friend) | **voice-05** (auto-assigned; no user vote) | teen, fast-talker, loyal gremlin energy | Runs on excitement; asks questions like accusations; reactions bigger than words; slightly raspy when loud. |
+| MR. HARLOW (secret gamer teacher) | **voice-06** (auto-assigned; no user vote) | deep, stern, deadpan authority with buried warmth | Speaks in complete sentences like he's grading you; disappointment is a vocal texture; when he breaks character (laughing/gaming), it should feel like a dam cracking. |
+| MOM | **voice-07** (auto-assigned; no user vote) | warm, dry, unimpressed | Says more with "mm-hmm" than monologues; deadpan delivery of the killer line; never raises her voice — the sarcasm IS the volume. |
 | JESSICA (EP02) | pending | confident, amused, in control | Speaks slowly on purpose; everyone else is performing for her. |
 
 ## Lip-sync routing rules
