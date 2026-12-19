@@ -127,8 +127,10 @@ def pilot_audio(vo, total):
     add(cue["s4_you2.wav"]["t0"], crash, 0.45)
 
     peak = np.abs(mix).max() or 1
+    # Soft-clip in normalized float space, then convert directly to PCM16.
+    # Dividing by 32768 here again zeroed the audio after normalization.
     mix = np.tanh(mix / peak * 1.15) * 0.89
-    return (mix / 32768 * 32767).astype(np.int16)
+    return (mix * 32767).astype(np.int16)
 
 # ---------------------------------------------------------------- direction
 # Built AFTER cues are measured (beat times follow the actual line timings).

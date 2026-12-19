@@ -19,7 +19,7 @@
 | 7 | Narrator voice | ✅ Locked: `voice-04` (energetic ~25) | — |
 | 8 | Cast art | ✅ 8 funny puppets + 7 backgrounds | EP02 cast: JESSICA design pending |
 | 9 | Music + SFX (in-house, copyright-safe) | ✅ `score.py`/`sfx.py` → 13.5 min score + 9 SFX | — |
-| 10 | EP01 production | ⏸️ Prior v2 cut exists, but current gate is the S4 representative scene; pilot code + visual QA are in progress | Finish the two pending S4 VO clips, render/review pilot, then rebuild the full episode only if it passes |
+| 10 | EP01 production | ✅ S4 representative-scene gate passed: multi-speaker 54.5s pilot rendered and reviewed; audio/video QC clean | Rebuild EP01 dialogue across all 12 scenes, then render and review full cut start-to-finish |
 | 11 | EP01 thumbnail + metadata | ✅ 2 variants w/ text + `metadata.md` | [YOU] pick V1/V2 |
 | 12 | Channel assets (banner, profile, about) | ⬜ Pending | [AGENT] after [YOU] confirms name |
 | 13 | EP02 script ("What If You Accidentally Went VIRAL?") | ✅ Drafted `05-production/ep02/script.md` | VO + JESSICA cast after EP01 ships |
@@ -46,5 +46,6 @@
 - 2026-12-18 — **USER REJECTION (v1): EP01 looks like a slideshow of layered cutouts; mouths misplaced.** Pivot mandated: real character animation (rigged, full-body acting, accurate lip-sync, camera work). Cutout/overlay approach permanently retired.
 - 2026-12-18 — **Pipeline v2 built:** `tools/anim.py` = procedural 2D rig engine (skeletons + IK, faces drawn in head-local coords so mouths can never detach, viseme lip-sync from VO envelope, keyframe easing, blink scheduler, camera keys, particle FX, squash/stretch); `tools/film.py` = 12-scene EP01 direction (props, sitters, wolf avatar, chat bubbles, crowd, punch-in zooms, flashes/shakes); flat-style bg set (8 images) matches character style. Validated via `anim_test.mp4` (EP02 milk-tray gag: grab → throw → particles → crash zoom).
 - 2026-12-18 — EP01 v2 full re-render launched (16,020 frames @ 4.9 fps ≈ 53 min) → `ep01_final_v2.mp4`
-- 2026-12-18 — **Representative-scene gate:** S4 pilot gets captions wrapped to safe area, an animated on-screen evidence phone, and purposeful eavesdropper acting. Visual sample QA passed after these fixes; placeholder render discarded. Six of eight new S4 lines exist; n4 + battle cry are blocked by the speech-generation cap. No full-episode rebuild until the complete pilot is reviewed.
+- 2026-12-18 — **Representative-scene gate passed:** complete S4 hallway pilot is 54.5s / 1920×1080 / 30fps, with all 8 cue lines, distinct SAM voice, narration/YOU voice, speaker-routed lip sync, articulated acting, camera moves, evidence-phone interaction, and purposefully acting eavesdroppers. Reviewed a 1fps visual pass plus beat samples; captions remain in safe area. Audio-zero bug in first pilot render was caught in QC and fixed; final AAC is 187 kb/s, PCM peak 23,847 and RMS 4,191. The placeholder render was not kept.
+- 2026-12-18 — Full EP01 rebuild is now the active step: keep the 8–9 minute target, rewrite narration as NYT-style nested character dialogue and callback-rich comedy, preserve story continuity, then render and review every scene before calling it done.
 - 2026-12-18 — Voice roster recorded: `voice-05` SAM, `voice-06` HARLOW, `voice-07` MOM were auto-assigned (no user vote); `voice-04` remains locked as narrator/YOU.
