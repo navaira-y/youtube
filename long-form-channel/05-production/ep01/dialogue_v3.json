@@ -1,0 +1,16 @@
+{
+  "format": "cue-overlays-v1",
+  "notes": "Replace implied/direct speech embedded in the narrator's existing scene tracks with the named-character performance. Cue positions anchor to the matching narration text; clips must never be left as untracked overlays.",
+  "cues": [
+    {"id":"s3_harlow","scene":3,"file":"s3_harlow.wav","speaker":"harlow","text":"If you camp that corner one more time, I am writing it up as academic misconduct.","anchor":"if you camp that corner one more time, i'm writing it up as academic misconduct."},
+    {"id":"s6_mom","scene":6,"file":"s6_mom.wav","speaker":"mom","text":"Who's Harlow Rage?","anchor":"who's harlow rage?"},
+    {"id":"s6_you","scene":6,"file":"s6_you.wav","speaker":"you","text":"My tutor.","anchor":"your tutor, you say"},
+    {"id":"s8_harlow","scene":8,"file":"s8_harlow.wav","speaker":"harlow","text":"How much have you watched? Does anyone else know?","anchor":"how much have you watched?"},
+    {"id":"s8_you","scene":8,"file":"s8_you.wav","speaker":"you","text":"All of it. No. Just you.","after":"s8_harlow","gap":0.20},
+    {"id":"s9_harlow","scene":9,"file":"s9_harlow.wav","speaker":"harlow","text":"My daughter thinks Harlow Rage is a professional gamer uncle. She draws him fan art. If the school finds out, if one parent complains, that disappears. And that kid will think her dad is boring. I laugh every night. You just never see it.","anchor":"my daughter thinks harlow rage is a professional gamer uncle"},
+    {"id":"s10_harlow","scene":10,"file":"s10_harlow.wav","speaker":"harlow","text":"Calculate this slope before I hit this headshot. Revolution? Respawned?","anchor":"calculate this slope before i hit this headshot"},
+    {"id":"s10_you","scene":10,"file":"s10_you.wav","speaker":"you","text":"French Revolution, while you're respawning.","after":"s10_harlow","gap":0.20},
+    {"id":"s12_harlow","scene":12,"file":"s12_harlow.wav","speaker":"harlow","text":"Don't tell anyone.","anchor":"don't tell anyone, he says"},
+    {"id":"s12_you","scene":12,"file":"s12_you.wav","speaker":"you","text":"Your secret's safe. Mostly.","anchor":"your secret's safe, you tell him. mostly"}
+  ]
+}

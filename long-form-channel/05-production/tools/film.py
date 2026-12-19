@@ -151,6 +151,14 @@ def p_monitor(d, x, ground, w=420, h=250, wolf=0.0, chat_t=None, seed=1, hud=Fal
                                                  (lx + 24) * SS, (by + 2 + li * 7) * SS],
                                                 radius=3 * SS, fill=(190, 200, 220))
 
+def s3_monitor(d, t):
+    cue = D.dialogue_at(3, t)
+    if cue and cue["speaker"] == "harlow":
+        open_, _ = dialogue_lip(cue["file"]).at(t - cue["local_t0"])
+    else:
+        open_ = max(0.0, min(1.0, (t - 10) / 8)) if t > 16 else 0.0
+    p_monitor(d, 1560, 930, wolf=open_)
+
 def p_phone(d, x, y, ang=0, glow=False, lines=True, screen=None):
     ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
     def P(lx, ly):
@@ -175,6 +183,15 @@ def p_phone(d, x, y, ang=0, glow=False, lines=True, screen=None):
             d.rounded_rectangle([(bx) * SS, (y + 24 - height / 2) * SS,
                                  (bx + 4) * SS, (y + 24 + height / 2) * SS],
                                 radius=2 * SS, fill=(65, 115, 150))
+    elif screen == "message":
+        # Harlow's reply is a purposeful group-chat bubble, not placeholder UI.
+        for i, width in enumerate((25, 32, 22)):
+            yy = y - 25 + i * 20
+            d.rounded_rectangle([(x - 15) * SS, (yy - 5) * SS,
+                                 (x - 15 + width) * SS, (yy + 5) * SS],
+                                radius=4 * SS, fill=(66, 128, 118) if i == 2 else (88, 102, 130))
+            d.line([((x - 11) * SS, yy * SS), ((x - 3) * SS, yy * SS)],
+                   fill=(235, 239, 244), width=2 * SS)
     elif lines:
         for i in range(4):
             ly = y - 26 + i * 15
@@ -349,7 +366,7 @@ SHOTS.append(dict(
          (47.5, dict(cx=1250, cy=750, zoom=1.14), "io"),
          (59.8, dict(cx=1300, cy=735, zoom=1.22), "io")],
     back=[(0, 60, lambda d, t: (p_desk(d, 1560, GROUND, 460, top=930),
-                                p_monitor(d, 1560, 930, wolf=max(0.0, min(1.0, (t - 10) / 8)) if t > 16 else 0.0)))],
+                                s3_monitor(d, t)))],
     front=[(0, 60, lambda d, t: p_desk(d, 1245, GROUND, 330))],
     actors=[_you3], flash0=0.10,
 ))
@@ -623,9 +640,12 @@ SHOTS.append(dict(
          (41.0, dict(cx=1205, cy=760, zoom=1.20), "io"),
          (48.3, dict(cx=1200, cy=762, zoom=1.18), "lin")],
     back=[(0, 49, lambda d, t: p_crowd(d, t, seed=11))],
-    front=[(0, 49, lambda d, t: p_phone(d, 1305, 872, ang=8, glow=(6 < t < 33)))],
+    front=[(0, 49, lambda d, t: p_phone(d, 1305, 872, ang=8,
+                                         glow=(6 < t < 36),
+                                         screen="message" if 35.5 < t < 43.0 else None))],
     actors=[_you11],
-    shake=[(6.9, 7.2, 7), (13.9, 14.2, 7), (20.9, 21.2, 9), (26.9, 27.2, 6)],
+    shake=[(6.9, 7.2, 7), (13.9, 14.2, 7), (20.9, 21.2, 9), (26.9, 27.2, 6),
+           (35.4, 35.8, 6)],
 ))
 
 # --- S12 resolution: split — you laughing at home, then harlow mirror, outro
@@ -703,11 +723,17 @@ def bg_world(key, tint):
 # ---------------------------------------------------------------- render
 
 LIPS = {}
+DIALOGUE_LIPS = {}
 
 def scene_lips(idx):
     if idx not in LIPS:
         LIPS[idx] = LipSync(os.path.join(D.EP, "vo", f"scene{idx:02d}.wav"))
     return LIPS[idx]
+
+def dialogue_lip(fname):
+    if fname not in DIALOGUE_LIPS:
+        DIALOGUE_LIPS[fname] = LipSync(os.path.join(D.EP, "vo", "v3", fname))
+    return DIALOGUE_LIPS[fname]
 
 def mouth_for(track_pose, lip, t_rel, is_lip_actor):
     kf = track_pose["face"]["mouth"]
@@ -717,6 +743,18 @@ def mouth_for(track_pose, lip, t_rel, is_lip_actor):
     if kf[1] >= 0.5:
         return kf
     return (s, max(o, kf[1] * 0.5))
+
+_PILOT_S4_RENDER = None
+
+def pilot_s4_renderer():
+    global _PILOT_S4_RENDER
+    if _PILOT_S4_RENDER is None:
+        import pilot
+        _, cues, total = pilot.assemble()
+        pilot.TOTAL[0] = total
+        pilot.PLAN_CUES = {c["file"]: c for c in cues}
+        _PILOT_S4_RENDER = pilot.make_render(cues, total)[0]
+    return _PILOT_S4_RENDER
 
 def render_frame(abs_t):
     si = 1
@@ -731,11 +769,13 @@ def render_frame(abs_t):
 
     if 31.72 <= abs_t < 34.12:
         return D.title_card(abs_t - 31.72).convert("RGB")
+    if si == 4:
+        return pilot_s4_renderer()(t)
 
     entry = SHOTS[si - 1]
     dur = sc["dur"]
     t = min(t, dur - 0.001)
-    lip = scene_lips(si)
+    cue = D.dialogue_at(si, t)
 
     # bg
     spec = entry["bg"]
@@ -774,9 +814,16 @@ def render_frame(abs_t):
     for act in entry.get("actors", []):
         if act.get("since", 0) > t or t >= act.get("until", 1e9):
             continue
-        pose = act["track"].at(t)
-        pose = copy.deepcopy(pose)
-        pose["face"]["mouth"] = mouth_for(pose, lip, t, act.get("lip", False))
+        pose = copy.deepcopy(act["track"].at(t))
+        face = dict(pose["face"])
+        key_mouth = face["mouth"]
+        if cue and cue["speaker"] == act["key"]:
+            o, shape = dialogue_lip(cue["file"]).at(t - cue["local_t0"])
+            # Large authored acting poses override the envelope, as in the pilot.
+            face["mouth"] = key_mouth if key_mouth[1] >= 0.5 else (shape, max(o, key_mouth[1] * 0.5))
+        elif cue and key_mouth[1] < 0.5 and key_mouth[0] in ("mid", "wide", "round", "teeth"):
+            face["mouth"] = ("closed", 0.0)
+        pose["face"] = face
         draw_character(world, act["key"], pose, t,
                        blink_times=[b for b in act["blink"]])
 
@@ -796,6 +843,16 @@ def render_frame(abs_t):
             rr = random.Random(int(t * 977) + si)
             shake = (rr.uniform(-1, 1) * amp * u, rr.uniform(-1, 1) * amp * 0.7 * u)
     out = camera_crop(world, cam, shake)
+
+    # The leak-risk scene's pivotal reply is shown as readable in-world chat,
+    # not left as a tiny illegible mark on the phone prop.
+    if si == 11 and 36.0 <= t < 43.2:
+        alpha = int(225 * clamp((t - 36.0) / 0.25, 0, 1))
+        md = ImageDraw.Draw(out, "RGBA")
+        md.rounded_rectangle((850, 236, 1600, 348), radius=28,
+                             fill=(27, 42, 74, alpha), outline=(63, 191, 168, 255), width=5)
+        message = "I KNOW. THANK YOU." if t >= 37.2 else "…"
+        md.text((1225, 292), message, font=D.font(42), fill=(247, 239, 226, 255), anchor="mm")
 
     # flash transitions (scene start + fx)
     flashes = list(entry.get("flash", []))
@@ -818,13 +875,16 @@ def render_frame(abs_t):
     out = Image.fromarray(np.clip(arr, 0, 255).astype("uint8"))
 
     # captions (skip title/end windows)
-    end_start = 513.7
+    end_start = D.SCENES[-1]["t0"] + 37.98
     if not (31.72 <= abs_t < 34.12) and abs_t < end_start:
-        for c0, c1, txt in D.CAPS[si]:
-            if c0 <= t < c1:
-                dd = ImageDraw.Draw(out)
-                D.draw_caption(out, txt)
-                break
+        if cue:
+            D.draw_caption_safe(out, cue["text"])
+        else:
+            for c0, c1, txt in D.CAPS[si]:
+                if c0 <= t < c1:
+                    dd = ImageDraw.Draw(out)
+                    D.draw_caption(out, txt)
+                    break
 
     if abs_t >= end_start:
         out = out.convert("RGBA")
@@ -848,10 +908,10 @@ def main():
         preview = float(sys.argv[sys.argv.index("--preview") + 1])
     audio = D.build_audio()
     n_frames = int(D.DUR_TOTAL * D.FPS)
-    out_path = os.path.join(D.EP, "output", "ep01_final_v2.mp4")
+    out_path = os.path.join(D.EP, "output", "ep01_final_v3.mp4")
     if preview:
         n_frames = int(preview * D.FPS)
-        out_path = os.path.join(D.EP, "output", "preview_v2.mp4")
+        out_path = os.path.join(D.EP, "output", "preview_v3.mp4")
     cmd = [D.FF, "-y", "-v", "error",
            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(D.FPS), "-i", "-",
            "-i", audio, "-c:v", "libx264", "-preset", "medium", "-crf", "18",

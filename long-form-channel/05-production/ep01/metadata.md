@@ -18,30 +18,29 @@ Backup titles (A/B if CTR < 4% after 48h):
 (Trim to first 2 lines visible in search; hashtags: #animation #comedy #storytime #whatif #shorts-adjacent)
 
 ## Chapters
-0:00 Cold open
-0:34 "Just act natural"
-1:16 The teacher's desk
-2:16 The nameplate
-2:58 Second-hand embarrassment
-3:39 "Don't panic"
-4:17 The folder drop
-5:04 The name reveal
-5:44 The walk home
-6:25 "Still your teacher"
-7:07 Breakfast
-7:55 The voice (end card)
+0:00 The teacher who never laughs
+0:34 Meet Mr. Harlow
+1:16 The 1:47 AM discovery
+2:16 Sam sees the evidence
+3:11 Harlow Rage goes live
+3:52 Breakfast almost exposes you
+4:30 He recognizes your voice
+5:17 The after-class interrogation
+5:58 Why he keeps the secret
+6:38 The tutoring deal
+7:20 The group chat gets close
+8:09 The secret stays safe
 
 ## Tags
 what if, animated story, funny animation, school story, teacher secret life, second-hand embarrassment, you had to be there, storytime animation, relatable comedy
 
 ## Pin comment (post immediately)
-> The binary question, one word each: would you have OPENED the folder or WALKED AWAY? 🗂️
-> (I would've opened it and immediately regretted it — be honest.)
+> Your teacher is secretly a streamer. Do you keep the secret, or leak it for clout? Pick one—and tell me what gave you away first.
 
 ## Shorts cut plan (3 per EP, funnel to long-form)
-1. **S1 — the discovery (1:47 AM scene)** — cold open + notification; CTA "full story on the channel"
-2. **S2 — breakfast scene** — highest laugh density
-3. **S3 — the voice reveal** — payoff clip, "wait for it" hook
+1. **The 1:47 AM discovery (S3)** — hook on the familiar teacher voice; end on “It’s him.” CTA to full story.
+2. **Breakfast near-miss (S6)** — Mom asks who Harlow Rage is; spoon flies into the juice.
+3. **The hallway researchers (S4)** — Sam hears the clip, five-stages reaction, battle-cry button.
 
 ## Upload slot
 **First slot: 2026-12-20 15:00 UTC** (Sun/Tue/Thu pattern, 15:00–16:00 UTC)

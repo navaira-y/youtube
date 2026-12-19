@@ -41,7 +41,7 @@ F_TITLE = font(96); F_CAP = font(46); F_CARD = font(54); F_SMALL = font(36)
 
 # ---------------------------------------------------------------- assets
 timeline = json.load(open(f"{EP}/timeline.json"))
-DUR_TOTAL = 534.0  # incl. end card tail
+DUR_TOTAL = 539.0  # 8:59 target, incl. tightened end-card tail
 SCENES = []
 for e in timeline:
     SCENES.append(dict(t0=e["t"], t1=e["t"] + e["dur"], dur=e["dur"], section=e["section"]))
@@ -206,16 +206,112 @@ def read_wav_mono(path, target_sr=44100):
         sr = target_sr
     return a, sr
 
+DIALOGUE_PLAN = json.load(open(f"{EP}/dialogue_v3.json"))["cues"]
+DIALOGUE_AUDIO = {}
+DIALOGUE_CUES = []
+
+def prepare_dialogue_cues():
+    """Place character inserts against the text anchors in each existing VO take."""
+    global DIALOGUE_CUES
+    if DIALOGUE_CUES:
+        return DIALOGUE_CUES
+    sr = 44100
+    by_id = {}
+    for spec in DIALOGUE_PLAN:
+        path = f"{EP}/vo/v3/{spec['file']}"
+        audio, _ = read_wav_mono(path, sr)
+        DIALOGUE_AUDIO[spec["file"]] = audio
+        scene = SCENES[spec["scene"] - 1]
+        if "after" in spec:
+            prev = by_id[spec["after"]]
+            local_t0 = prev["local_t1"] + float(spec.get("gap", 0.15))
+        else:
+            narration = NARRATION[spec["scene"]].lower()
+            anchor = spec["anchor"].lower()
+            pos = narration.find(anchor)
+            if pos < 0:
+                raise ValueError(f"Dialogue anchor not found: {spec['id']}: {anchor}")
+            local_t0 = scene["dur"] * pos / max(1, len(narration))
+        cue = dict(spec, local_t0=local_t0, local_t1=local_t0 + len(audio) / sr,
+                   audio=audio)
+        DIALOGUE_CUES.append(cue)
+        by_id[spec["id"]] = cue
+    DIALOGUE_CUES.sort(key=lambda x: (x["scene"], x["local_t0"]))
+    return DIALOGUE_CUES
+
+def dialogue_at(scene, t_rel):
+    for cue in prepare_dialogue_cues():
+        if cue["scene"] == scene and cue["local_t0"] <= t_rel < cue["local_t1"]:
+            return cue
+    return None
+
+def draw_caption_safe(frame, text):
+    d = ImageDraw.Draw(frame)
+    font_obj = F_CAP if len(text) < 62 else font(40)
+    max_w = W - 160
+    words = text.split(); lines = []; cur = ""
+    for word in words:
+        candidate = (cur + " " + word).strip()
+        if cur and d.textbbox((0, 0), candidate, font=font_obj)[2] > max_w:
+            lines.append(cur); cur = word
+        else:
+            cur = candidate
+    if cur: lines.append(cur)
+    if len(lines) > 2:
+        font_obj = font(34); max_w = W - 100; lines=[]; cur=""
+        for word in words:
+            candidate=(cur+" "+word).strip()
+            if cur and d.textbbox((0,0),candidate,font=font_obj)[2] > max_w:
+                lines.append(cur); cur=word
+            else: cur=candidate
+        if cur: lines.append(cur)
+    y0 = H - 112 - (len(lines)-1)*50
+    for i,line in enumerate(lines):
+        box=d.textbbox((0,0),line,font=font_obj,stroke_width=3)
+        x=(W-(box[2]-box[0]))//2
+        d.text((x,y0+i*50),line,font=font_obj,fill=CREAM,stroke_width=3,stroke_fill=INK)
+
 def build_audio():
     sr = 44100
     N = int(DUR_TOTAL * sr)
     mix = np.zeros(N)
     vo_env = np.zeros(N)
     for i, sc in enumerate(SCENES, 1):
+        # S4 is replaced by the approved multi-speaker pilot below.
+        if i == 4:
+            continue
         a, vsr = read_wav_mono(f"{EP}/vo/scene{i:02d}.wav")
         s = int(sc["t0"] * sr); e = min(N, s + len(a))
         mix[s:e] += a[:e - s] * 1.0
         vo_env[s:e] = np.maximum(vo_env[s:e], np.abs(a[:e - s]))
+
+    # Drop the finished pilot's complete mix into the rebuilt episode timeline.
+    import pilot as pilot_module
+    pilot_vo, pilot_cues, pilot_total = pilot_module.assemble()
+    pilot_module.TOTAL[0] = pilot_total
+    pilot_module.PLAN_CUES = {c["file"]: c for c in pilot_cues}
+    pilot_mix = pilot_module.pilot_audio(pilot_vo, pilot_total).astype(np.float32) / 32767.0
+    s4 = int(SCENES[3]["t0"] * sr); e4 = min(N, s4 + len(pilot_mix))
+    mix[s4:e4] += pilot_mix[:e4-s4]
+    vo_env[s4:e4] = np.maximum(vo_env[s4:e4], np.abs(pilot_vo[:e4-s4] / 32767.0))
+
+    # Replace the quoted fragments in the narrator takes with the cast's own voices.
+    for cue in prepare_dialogue_cues():
+        s = int((SCENES[cue["scene"] - 1]["t0"] + cue["local_t0"]) * sr)
+        clip = cue["audio"]
+        e = min(N, s + len(clip))
+        if s < N:
+            # short ramps prevent audible edit clicks while clearing the old narrator line
+            n = e - s
+            ramp = min(int(0.045 * sr), n // 3)
+            gain = np.ones(n, dtype=np.float32)
+            gain[:ramp] = np.linspace(1, 0, ramp, endpoint=False)
+            gain[ramp:n-ramp] = 0.0
+            gain[n-ramp:] = np.linspace(0, 1, ramp, endpoint=False)
+            mix[s:e] *= gain
+            mix[s:e] += clip[:n] * 0.94
+            vo_env[s:e] = np.maximum(vo_env[s:e], np.abs(clip[:n]))
+        print(f"  dialogue {cue['id']:12s} {cue['local_t0']:5.2f}-{cue['local_t1']:5.2f}s")
     act = (vo_env > 0.01).astype(np.float32)
     k = int(0.02 * sr)
     act = np.convolve(act, np.ones(k) / k, mode="same")
@@ -224,6 +320,8 @@ def build_audio():
     act = np.clip(act * 1.6, 0, 1)
     mus, msr = read_wav_mono(f"{EP}/audio/music.wav")
     m = np.zeros(N); m[:min(N, len(mus))] = mus[:N]
+    # S4 already carries its own ducked bed and three authored comedy stingers.
+    m[s4:e4] = 0.0
     mix += m * (0.34 - 0.21 * act)
     cues = []
     for sc in SCENES: cues.append((sc["t0"], "whoosh", 0.42))
@@ -233,7 +331,6 @@ def build_audio():
         (SCENES[1]["t0"] + 30.5, "sparkle", 0.4),
         (SCENES[2]["t0"] + 20.5, "ding", 0.6),
         (SCENES[2]["t0"] + 38, "thud", 0.6),
-        (SCENES[3]["t0"] + 32.5, "pop", 0.5),
         (SCENES[4]["t0"] + 26.5, "thud", 0.55),
         (SCENES[5]["t0"] + 15.5, "record_stop", 0.6),
         (SCENES[5]["t0"] + 34.5, "pop", 0.5),
@@ -464,7 +561,7 @@ def render_frame(abs_t):
         place_puppet(frame, pup, 0.5, 1.18, 1350, si, t_rel, flap=False, blink=False,
                      seed=5, tilt=math.sin(t_rel*9)*1.2)
 
-    end_start = 513.7
+    end_start = SCENES[-1]["t0"] + 37.98
     if not (31.72 <= abs_t < 34.12) and abs_t < end_start:
         for c0, c1, txt in CAPS[si]:
             if c0 <= t_rel < c1:
