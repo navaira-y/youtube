@@ -222,18 +222,26 @@ def prepare_dialogue_cues():
         audio, _ = read_wav_mono(path, sr)
         DIALOGUE_AUDIO[spec["file"]] = audio
         scene = SCENES[spec["scene"] - 1]
+        narration = NARRATION[spec["scene"]].lower()
+        anchor = spec.get("anchor", "").lower()
+        pos = narration.find(anchor) if anchor else -1
         if "after" in spec:
             prev = by_id[spec["after"]]
             local_t0 = prev["local_t1"] + float(spec.get("gap", 0.15))
         else:
-            narration = NARRATION[spec["scene"]].lower()
-            anchor = spec["anchor"].lower()
-            pos = narration.find(anchor)
             if pos < 0:
                 raise ValueError(f"Dialogue anchor not found: {spec['id']}: {anchor}")
             local_t0 = scene["dur"] * pos / max(1, len(narration))
-        cue = dict(spec, local_t0=local_t0, local_t1=local_t0 + len(audio) / sr,
-                   audio=audio)
+        local_t1 = local_t0 + len(audio) / sr
+        mute_t1 = local_t1
+        if spec.get("mute_until_anchor"):
+            anchor_end = spec["mute_until_anchor"].lower()
+            end_pos = narration.find(anchor_end, pos + len(anchor))
+            if end_pos < 0:
+                raise ValueError(f"Mute-end anchor not found: {spec['id']}: {anchor_end}")
+            mute_t1 = max(local_t1, scene["dur"] * (end_pos + len(anchor_end)) / max(1, len(narration)))
+        cue = dict(spec, local_t0=local_t0, local_t1=local_t1,
+                   mute_local_t1=mute_t1, audio=audio)
         DIALOGUE_CUES.append(cue)
         by_id[spec["id"]] = cue
     DIALOGUE_CUES.sort(key=lambda x: (x["scene"], x["local_t0"]))
@@ -244,6 +252,10 @@ def dialogue_at(scene, t_rel):
         if cue["scene"] == scene and cue["local_t0"] <= t_rel < cue["local_t1"]:
             return cue
     return None
+
+def narration_muted_at(scene, t_rel):
+    return any(cue["scene"] == scene and cue["local_t0"] <= t_rel < cue["mute_local_t1"]
+               for cue in prepare_dialogue_cues())
 
 def draw_caption_safe(frame, text):
     d = ImageDraw.Draw(frame)
@@ -295,13 +307,15 @@ def build_audio():
     mix[s4:e4] += pilot_mix[:e4-s4]
     vo_env[s4:e4] = np.maximum(vo_env[s4:e4], np.abs(pilot_vo[:e4-s4] / 32767.0))
 
-    # Replace the quoted fragments in the narrator takes with the cast's own voices.
+    # Replace quoted phrases with the cast's lines, muting exactly the matching
+    # narrator span (including an explicit end-anchor where a generated take is short).
     for cue in prepare_dialogue_cues():
-        s = int((SCENES[cue["scene"] - 1]["t0"] + cue["local_t0"]) * sr)
+        scene_start = SCENES[cue["scene"] - 1]["t0"]
+        s = int((scene_start + cue["local_t0"]) * sr)
+        mute_end = int((scene_start + cue["mute_local_t1"]) * sr)
         clip = cue["audio"]
-        e = min(N, s + len(clip))
-        if s < N:
-            # short ramps prevent audible edit clicks while clearing the old narrator line
+        e = min(N, mute_end)
+        if s < N and e > s:
             n = e - s
             ramp = min(int(0.045 * sr), n // 3)
             gain = np.ones(n, dtype=np.float32)
@@ -309,9 +323,10 @@ def build_audio():
             gain[ramp:n-ramp] = 0.0
             gain[n-ramp:] = np.linspace(0, 1, ramp, endpoint=False)
             mix[s:e] *= gain
-            mix[s:e] += clip[:n] * 0.94
-            vo_env[s:e] = np.maximum(vo_env[s:e], np.abs(clip[:n]))
-        print(f"  dialogue {cue['id']:12s} {cue['local_t0']:5.2f}-{cue['local_t1']:5.2f}s")
+            ce = min(N, s + len(clip))
+            mix[s:ce] += clip[:ce-s] * 0.94
+            vo_env[s:ce] = np.maximum(vo_env[s:ce], np.abs(clip[:ce-s]))
+        print(f"  dialogue {cue['id']:16s} {cue['local_t0']:5.2f}-{cue['local_t1']:5.2f}s mute→{cue['mute_local_t1']:5.2f}")
     act = (vo_env > 0.01).astype(np.float32)
     k = int(0.02 * sr)
     act = np.convolve(act, np.ones(k) / k, mode="same")

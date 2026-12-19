@@ -8,7 +8,7 @@
 ---
 
 ## SCENE 1 — COLD OPEN (night classroom)
-**Image brief:** Empty classroom at night, moonlight through blinds, chalkboard faintly glowing, one desk spotlighted — BUT one desk has a tiny cartoon wolf sticker glowing on it (first visual gag)
+**Image brief:** Night classroom, stern Harlow at the teacher desk, YOU sneaking in with a ridiculous paper-prank and tiny birthday cupcake; animated wall clock reads 1:47; the wolf sticker on the desk glows as a visual mystery clue. The prank, cupcake, light switch, and clock all echo the narrated hook.
 **SFX:** low room tone, single chalk tap
 **Delivery:** conspiratorial, fast, building — hook in ≤15s
 
@@ -77,7 +77,7 @@ The near misses keep stacking. You almost say nice clutch when he clutches a one
 **SFX:** door click, chair creak, distant sports field
 **Delivery:** tension with humor underneath — play his questions completely straight
 
-Next day, last period, he keeps you after class. The door clicks shut. He sits on the edge of his own desk—no student has ever been allowed to touch it—and rubs his face like a man removing a mask. **HARLOW:** “How much have you watched? Does anyone else know?” **YOU:** “All of it. No. Just you.” For the first time in four years, he almost smiles. Then he tells you why.
+Next day, last period, he keeps you after class. The door clicks shut. He sits on the edge of his own desk—no student has ever been allowed to touch it—and rubs his face like a man removing a mask. **HARLOW:** “How much have you watched?” **YOU:** “All of it.” He nods slowly. Then he asks the question he’s clearly been rehearsing. **HARLOW:** “Does anyone else know?” **YOU:** “No. Just you.” For the first time in four years, he almost smiles. Then he tells you why.
 
 ---
 
@@ -86,7 +86,7 @@ Next day, last period, he keeps you after class. The door clicks shut. He sits o
 **SFX:** soft chime, warm music lift
 **Delivery:** warm and human — the one quiet scene, land it sincerely
 
-**HARLOW:** “My daughter thinks Harlow Rage is a professional gamer uncle. She draws him fan art. If the school finds out—if one parent complains—that disappears. And that kid will think her dad is boring. I laugh every night. You just never see it.” The dark circles? Not from grading. From ranked. You sit there realizing the scariest man in school has been up at two in the morning, screaming at strangers, trying to hit diamond before his daughter's next drawing session. It is, without question, the most human thing you have ever heard.
+**HARLOW:** “My daughter thinks Harlow Rage is a professional gamer uncle. She draws him fan art. If the school finds out—if one parent complains—that disappears. And that kid will think her dad is boring. I laugh every night. You just never see it.” **HARLOW:** “The dark circles? Not from grading. From ranked.” You sit there realizing the scariest man in school has been up at two in the morning, screaming at strangers, trying to hit diamond before his daughter's next drawing session. It is, without question, the most human thing you have ever heard.
 
 ---
 
@@ -95,7 +95,7 @@ Next day, last period, he keeps you after class. The door clicks shut. He sits o
 **SFX:** marker scribble, level-up chime, laughter
 **Delivery:** upbeat montage energy — biggest laugh per line
 
-So you make a deal. You keep the secret. He makes sure you pass his exam. And honestly? It's the best tutoring arrangement in the history of education. He quizzes you with game logic. **HARLOW:** “Calculate this slope before I hit this headshot. Revolution? Respawned?” **YOU:** “French Revolution, while you’re respawning.” You pass. It’s the first joke that man has ever made in a classroom. Your grade climbs. Your K/D climbs. For the first time in your life, you look forward to Friday. Both of you, apparently, because his stream schedule mysteriously moves to... weekends only.
+So you make a deal. You keep the secret. He makes sure you pass his exam. And honestly? It's the best tutoring arrangement in the history of education. He quizzes you with game logic. **HARLOW:** “Calculate this slope before I hit this headshot.” You give him the French Revolution lesson while he respawns. **YOU:** “French Revolution, while you’re respawning.” **HARLOW:** “Revolution? Respawned?” You pass. It’s the first joke that man has ever made in a classroom. Your grade climbs. Your K/D climbs. For the first time in your life, you look forward to Friday. Both of you, apparently, because his stream schedule mysteriously moves to... weekends only.
 
 ---
 
@@ -125,4 +125,4 @@ The exam comes. You pass. Not with some miracle A, he doesn't believe in those, 
 - Scene transitions: crossfade default; whip-pan into Scene 3 (night drop) and Scene 9 (warm reveal)
 - Exaggerated expressions are mandatory in art (NOTYOURTYPE visual humor) — no neutral faces on joke beats
 - Binary comment question text overlays Scene 12 outro
-- Chapter markers: 0:00 Cold Open · ~0:40 Meet Harlow · ~2:20 1:47 AM · ~4:10 The Research · ~5:50 Near Misses · ~7:15 He Knows · ~8:35 The Deal · ~9:45 Leak Risk · ~10:50 End
+- Chapter markers (8:59 master): 0:00 Cold Open · 0:34 Meet Harlow · 1:16 1:47 AM · 2:16 The Research · 3:52 Near Misses · 5:17 After Class · 5:57 The Reveal · 6:38 The Deal · 7:20 Leak Risk · 8:08 Resolution · 8:46 End Card

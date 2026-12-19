@@ -1,7 +1,7 @@
 """
 film.py — EP01 full production on the rigged-animation pipeline.
 
-Renders "What If You Found Out Your Teacher's SECRET Life?" (8:54) with
+Renders "What If You Found Out Your Teacher's SECRET Life?" (8:59) with
 fully rigged characters: keyframed acting + IK + lip-sync + camera direction
 + frame-by-frame props/effects. Audio, captions, title & end cards come from
 the proven director.py module.
@@ -292,6 +292,48 @@ def p_chair(d, x, ground):
     d.rounded_rectangle([(x - 55) * SS, (ground - 34) * SS, (x + 55) * SS, (ground - 18) * SS],
                         radius=8 * SS, fill=(40, 44, 56), outline=OUT, width=int(4 * SS))
 
+def p_clock(d, x, y):
+    circle(d, (x, y), 46, (248, 240, 224), ow=5)
+    for i in range(12):
+        a=math.radians(i*30-90); r0=34; r1=41
+        line(d,(x+r0*math.cos(a),y+r0*math.sin(a)),(x+r1*math.cos(a),y+r1*math.sin(a)),(52,58,74),3)
+    # The story's exact 1:47 discovery time is a visual clue.
+    # Clock angles are measured clockwise from twelve in screen coordinates.
+    hour=math.radians((1 + 47/60) * 30 - 90)
+    minute=math.radians(47 * 6 - 90)
+    line(d,(x,y),(x+22*math.cos(hour),y+22*math.sin(hour)),(32,38,52),5)
+    line(d,(x,y),(x+32*math.cos(minute),y+32*math.sin(minute)),(32,38,52),4)
+    circle(d,(x,y),4,(32,38,52),ow=0)
+
+def p_cupcake(d, x, y, flame=1.0):
+    d.polygon([(x-30)*SS,(y+14)*SS,(x+30)*SS,(y+14)*SS,
+               (x+23)*SS,(y+49)*SS,(x-23)*SS,(y+49)*SS],
+              fill=(232,124,104),outline=OUT)
+    d.ellipse([(x-32)*SS,(y-8)*SS,(x+32)*SS,(y+22)*SS],fill=(255,194,205),outline=OUT,width=4*SS)
+    d.line([(x,y-8),(x,y-27)],fill=(236,226,206),width=4*SS)
+    if flame>0:
+        d.ellipse([(x-6)*SS,(y-42)*SS,(x+6)*SS,(y-23)*SS],fill=(255,194,75),outline=(64,46,38),width=2*SS)
+
+def p_switch(d, x, y, off=False):
+    d.rounded_rectangle([(x-22)*SS,(y-28)*SS,(x+22)*SS,(y+28)*SS],radius=7*SS,
+                        fill=(230,222,204),outline=OUT,width=4*SS)
+    yy=y+(8 if off else -8)
+    line(d,(x,y+8),(x,yy),(48,54,70),5)
+    circle(d,(x,yy),5,(63,191,168) if off else (255,194,75),ow=2)
+
+def p_partyhat(d, x, y, wobble=0):
+    x += wobble
+    d.polygon([(x-42)*SS,(y+20)*SS,(x+42)*SS,(y+20)*SS,(x+5)*SS,(y-58)*SS],
+              fill=(255,107,94),outline=OUT,width=4*SS)
+    circle(d,(x+5,y-58),7,(255,194,75),ow=3)
+    for ox,oy,col in [(-20,-5,(63,191,168)),(4,-25,(255,194,75)),(20,8,(247,239,226))]:
+        circle(d,(x+ox,y+oy),5,col,ow=2)
+
+def p_paperplane(d, x, y):
+    pts=[(x-28,y-5),(x+34,y-15),(x+5,y+3),(x+25,y+22),(x-2,y+8)]
+    d.polygon([(a*SS,b*SS) for a,b in pts],fill=(247,239,226),outline=OUT)
+    line(d,(x-28,y-5),(x+5,y+3),(120,142,168),3)
+
 def p_fanart_frame(d, x, y, t):
     """Crayon fan-art pinned on wall (S9)."""
     d.rounded_rectangle([(x - 90) * SS, (y - 70) * SS, (x + 90) * SS, (y + 70) * SS],
@@ -308,13 +350,53 @@ def A(key, x, ground, facing=1, lip=False, base=None, beats=(), skip_blink=()):
 
 SHOTS = []
 
-# --- S1 cold open: empty classroom at night, glowing wolf sticker, slow push
+# --- S1 cold open: night classroom, birthday prank, 1:47 clue
+_har1 = A("harlow", 1660, GROUND, -1,
+    base=stand(1660, GROUND, -1, spine=-2, head=1,
+               face=dict(brow=0.9, mouth=("closed", 0))),
+    beats=[
+        (0.0, dict(face=dict(brow=0.9, mouth=("closed", 0))), "lin"),
+        (8.0, dict(head=-2, face=dict(brow=1.0, mouth=("closed", 0)),
+                   handR=(1510, 925), armR=dict(sh=36, el=68)), "io"),
+        (13.0, dict(handR=None, armR=dict(sh=8, el=10), head=2), "io"),
+        (17.0, dict(head=-3, spine=-4, face=dict(brow=1.0, mouth=("closed", 0))), "out"),
+        (21.0, dict(head=0, spine=-2), "io"),
+        (31.7, dict(head=1, spine=-2), "lin"),
+    ])
+_you1 = A("you", 900, GROUND, 1,
+    base=stand(900, GROUND, 1, spine=-12, head=-9,
+               armL=dict(sh=-48, el=76), armR=dict(sh=40, el=78),
+               handL=(1000, 860), handR=(1050, 850),
+               face=dict(brow=0.8, mouth=("closed", 0), gaze=(1580, 650))),
+    beats=[
+        (0.0, dict(root=(820, 790), spine=-18, head=-11, squash=0.12,
+                   handL=(920, 850), handR=(970, 835), face=dict(brow=0.8, mouth=("closed", 0))), "lin"),
+        (6.0, dict(root=(930, 790), spine=-15, handL=(1030, 850), handR=(1075, 835)), "io"),
+        (12.0, dict(root=(1030, 790), spine=-8, head=-6, face=dict(brow=0.9, sweat=0.4)), "out"),
+        (16.0, dict(root=(1030, 790), spine=-17, head=-13, squash=0.16,
+                    face=dict(brow=1.0, sweat=0.8)), "out"),
+        (21.0, dict(root=(1030, 790), spine=-10, head=-6, squash=0.0,
+                    face=dict(brow=0.8, sweat=0.5)), "io"),
+        (27.0, dict(root=(1030, 790), spine=-4, head=-2,
+                    face=dict(brow=0.5, sweat=0.2)), "io"),
+        (31.7, dict(root=(1030, 790), spine=-4, head=-2), "lin"),
+    ])
 SHOTS.append(dict(
     bg=("classroom_day", "night"), dust=True,
-    cam=[(0.0, dict(cx=1180, cy=690, zoom=1.02), "lin"),
-         (31.7, dict(cx=1330, cy=730, zoom=1.34), "io")],
-    back=[(0, 32, lambda d, t: (p_desk(d, 1360, GROUND, 340), p_sticker(d, 1360, 906, t)))],
-    front=[], actors=[],
+    cam=[(0.0, dict(cx=1370, cy=720, zoom=1.00), "lin"),
+         (10.0, dict(cx=1390, cy=720, zoom=1.08), "io"),
+         (17.0, dict(cx=1500, cy=690, zoom=1.18), "out"),
+         (24.0, dict(cx=1430, cy=700, zoom=1.16), "io"),
+         (31.7, dict(cx=1380, cy=710, zoom=1.10), "lin")],
+    back=[(0, 32, lambda d, t: (p_desk(d, 1360, GROUND, 340),
+                                p_sticker(d, 1360, 906, t)))],
+    front=[(0, 32, lambda d, t: (p_desk(d, 1510, GROUND, 390, top=916),
+                                 p_cupcake(d, 1460, 884, flame=1.0 if t < 12 else 0.0),
+                                 p_paperplane(d, 1310, 883),
+                                 p_clock(d, 1885, 390),
+                                 p_switch(d, 2030, 570, off=(13.0 <= t < 23.0)),
+                                 p_partyhat(d, 1660, 555, wobble=3*math.sin(t*2.2)) ))],
+    actors=[_you1, _har1],
 ))
 
 # --- S2 meet Mr. Harlow (classroom day): harlow deals tests, you slumped
@@ -886,10 +968,9 @@ def render_frame(abs_t):
     if not (31.72 <= abs_t < 34.12) and abs_t < end_start:
         if cue:
             D.draw_caption_safe(out, cue["text"])
-        else:
+        elif not D.narration_muted_at(si, t):
             for c0, c1, txt in D.CAPS[si]:
                 if c0 <= t < c1:
-                    dd = ImageDraw.Draw(out)
                     D.draw_caption(out, txt)
                     break
 

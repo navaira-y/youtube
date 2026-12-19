@@ -19,7 +19,7 @@
 | 7 | Narrator voice | ✅ Locked: `voice-04` (energetic ~25) | — |
 | 8 | Cast art | ✅ 8 funny puppets + 7 backgrounds | EP02 cast: JESSICA design pending |
 | 9 | Music + SFX (in-house, copyright-safe) | ✅ `score.py`/`sfx.py` → 13.5 min score + 9 SFX | — |
-| 10 | EP01 production | 🟡 S4 gate passed; v3 audio/cues and scene samples QC-checked; full 8:59/1080p30 render is running | Finish render, inspect full cut, fix any issues, then create upload encode |
+| 10 | EP01 production | ✅ S4 gate passed; final 8:59/1080p30 master rendered; full-cut 1 fps visual review, complete decode, and audio QC passed | Create upload encode and assemble upload package |
 | 11 | EP01 thumbnail + metadata | ✅ 2 variants w/ text + `metadata.md` | [YOU] pick V1/V2 |
 | 12 | Channel assets (banner, profile, about) | ⬜ Pending | [AGENT] after [YOU] confirms name |
 | 13 | EP02 script ("What If You Accidentally Went VIRAL?") | ✅ Drafted `05-production/ep02/script.md` | VO + JESSICA cast after EP01 ships |
@@ -49,3 +49,4 @@
 - 2026-12-18 — **Representative-scene gate passed:** complete S4 hallway pilot is 54.5s / 1920×1080 / 30fps, with all 8 cue lines, distinct SAM voice, narration/YOU voice, speaker-routed lip sync, articulated acting, camera moves, evidence-phone interaction, and purposefully acting eavesdroppers. Reviewed a 1fps visual pass plus beat samples; captions remain in safe area. Audio-zero bug in first pilot render was caught in QC and fixed; final AAC is 187 kb/s, PCM peak 23,847 and RMS 4,191. The placeholder render was not kept.
 - 2026-12-18 — Full EP01 v3 audio/cue build: 12 distinct character clips are routed to voice-05 SAM, voice-06 HARLOW, voice-07 MOM, and voice-04 YOU; narrator narration remains voice-over. S3/S5/S7 gamer-avatar mouth envelopes now follow Harlow's own dialogue. Complete S4 pilot replaces the old narrator-only S4 shot; +13s S4 expansion is offset by trimming the end-card tail to keep the master 8:59. Audio mix is 539.0s, peak -1.0 dBFS, with all dialogue cues and samples visually aligned. Full v3 render is the next production action; afterward, review every section and repair any issues before export.
 - 2026-12-18 — Voice roster recorded: `voice-05` SAM, `voice-06` HARLOW, `voice-07` MOM were auto-assigned (no user vote); `voice-04` remains locked as narrator/YOU.
+- 2026-12-18 — EP01 v3 final master rendered after the 16-cue dialogue rebuild and Scene 1 art pass: 8:59, 1920×1080/30fps, H.264 High + AAC mono. Full decode passed; 539 one-second visual samples reviewed; audio peaks at -1.1 dBFS with no silent one-second windows.
