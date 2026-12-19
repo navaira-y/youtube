@@ -19,7 +19,7 @@
 | 7 | Narrator voice | ✅ Locked: `voice-04` (energetic ~25) | — |
 | 8 | Cast art | ✅ 8 funny puppets + 7 backgrounds | EP02 cast: JESSICA design pending |
 | 9 | Music + SFX (in-house, copyright-safe) | ✅ `score.py`/`sfx.py` → 13.5 min score + 9 SFX | — |
-| 10 | EP01 production | 🟡 S4 gate passed; v3 timeline, 12 speaker-routed dialogue inserts, S5/S7 wolf-avatar lip-sync, caption routing, and 8:59 audio mix are QC-checked | Render full EP01 v3, review start-to-finish, fix any issues, then create upload encode |
+| 10 | EP01 production | 🟡 S4 gate passed; v3 audio/cues and scene samples QC-checked; full 8:59/1080p30 render is running | Finish render, inspect full cut, fix any issues, then create upload encode |
 | 11 | EP01 thumbnail + metadata | ✅ 2 variants w/ text + `metadata.md` | [YOU] pick V1/V2 |
 | 12 | Channel assets (banner, profile, about) | ⬜ Pending | [AGENT] after [YOU] confirms name |
 | 13 | EP02 script ("What If You Accidentally Went VIRAL?") | ✅ Drafted `05-production/ep02/script.md` | VO + JESSICA cast after EP01 ships |
