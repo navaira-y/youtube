@@ -151,13 +151,24 @@ def p_monitor(d, x, ground, w=420, h=250, wolf=0.0, chat_t=None, seed=1, hud=Fal
                                                  (lx + 24) * SS, (by + 2 + li * 7) * SS],
                                                 radius=3 * SS, fill=(190, 200, 220))
 
-def s3_monitor(d, t):
-    cue = D.dialogue_at(3, t)
+def avatar_open(scene, t, default=0.0):
+    cue = D.dialogue_at(scene, t)
     if cue and cue["speaker"] == "harlow":
-        open_, _ = dialogue_lip(cue["file"]).at(t - cue["local_t0"])
-    else:
-        open_ = max(0.0, min(1.0, (t - 10) / 8)) if t > 16 else 0.0
-    p_monitor(d, 1560, 930, wolf=open_)
+        return dialogue_lip(cue["file"]).at(t - cue["local_t0"])[0]
+    return default
+
+def s3_monitor(d, t):
+    default = max(0.0, min(1.0, (t - 10) / 8)) if t > 16 else 0.0
+    p_monitor(d, 1560, 930, wolf=avatar_open(3, t, default))
+
+def s5_monitor(d, t):
+    default = clamp(0.35 + 0.65 * abs(math.sin(t * 2.6)), 0, 1) if t > 6 else 0.2
+    p_monitor(d, 1430, 930, w=520, h=310, wolf=avatar_open(5, t, default),
+              chat_t=max(0, t - 4), seed=9)
+
+def s7_monitor(d, t):
+    default = 0.0 if 27.0 < t < 35.5 else 0.5
+    p_monitor(d, 1580, 930, w=440, h=270, wolf=avatar_open(7, t, default), chat_t=None)
 
 def p_phone(d, x, y, ang=0, glow=False, lines=True, screen=None):
     ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
@@ -428,9 +439,7 @@ SHOTS.append(dict(
          (36.0, dict(cx=1180, cy=730, zoom=1.24), "io"),
          (40.7, dict(cx=1200, cy=740, zoom=1.16), "lin")],
     back=[(0, 41, lambda d, t: (p_desk(d, 1430, GROUND, 520, top=930),
-                                p_monitor(d, 1430, 930, w=520, h=310,
-                                          wolf=clamp((0.35 + 0.65 * abs(math.sin(t * 2.6))), 0, 1) if t > 6 else 0.2,
-                                          chat_t=max(0, t - 4), seed=9)))],
+                                s5_monitor(d, t)))],
     front=[(0, 41, lambda d, t: p_desk(d, 690, GROUND, 330))],
     actors=[_you5], shake=[(16.4, 17.4, 9)], flash=[(31.2, 31.32)],
 ))
@@ -500,9 +509,7 @@ SHOTS.append(dict(
          (41.0, dict(cx=1240, cy=740, zoom=1.18), "io"),
          (47.1, dict(cx=1260, cy=735, zoom=1.20), "lin")],
     back=[(0, 48, lambda d, t: (p_desk(d, 1580, GROUND, 470, top=930),
-                                p_monitor(d, 1580, 930, w=440, h=270,
-                                          wolf=0.0 if 27.0 < t < 35.5 else 0.5,
-                                          chat_t=None)))],
+                                s7_monitor(d, t)))],
     front=[(0, 48, lambda d, t: p_desk(d, 1230, GROUND, 330))],
     actors=[_you7],
 ))

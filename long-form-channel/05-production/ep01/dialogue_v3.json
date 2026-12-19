@@ -3,6 +3,8 @@
   "notes": "Replace implied/direct speech embedded in the narrator's existing scene tracks with the named-character performance. Cue positions anchor to the matching narration text; clips must never be left as untracked overlays.",
   "cues": [
     {"id":"s3_harlow","scene":3,"file":"s3_harlow.wav","speaker":"harlow","text":"If you camp that corner one more time, I am writing it up as academic misconduct.","anchor":"if you camp that corner one more time, i'm writing it up as academic misconduct."},
+    {"id":"s5_harlow","scene":5,"file":"s5_harlow.wav","speaker":"harlow","text":"DISAPPOINTING! You have a map. Consider looking at it.","anchor":"the man who can't smile in class will scream disappointing"},
+    {"id":"s7_harlow","scene":7,"file":"s7_harlow.wav","speaker":"harlow","text":"Wait. Do you sit in the back right of fifth period?","anchor":"he says: wait. do you sit in the back right of fifth period?"},
     {"id":"s6_mom","scene":6,"file":"s6_mom.wav","speaker":"mom","text":"Who's Harlow Rage?","anchor":"who's harlow rage?"},
     {"id":"s6_you","scene":6,"file":"s6_you.wav","speaker":"you","text":"My tutor.","anchor":"your tutor, you say"},
     {"id":"s8_harlow","scene":8,"file":"s8_harlow.wav","speaker":"harlow","text":"How much have you watched? Does anyone else know?","anchor":"how much have you watched?"},
