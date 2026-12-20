@@ -1,0 +1,11 @@
+{
+  "name": "channel-motion-canvas-tools",
+  "version": "1.0.0",
+  "description": "CPU-capable 2D animation dependencies for channel production",
+  "dependencies": {
+    "@motion-canvas/2d": "3.17.2",
+    "@motion-canvas/core": "3.17.2",
+    "esbuild": "0.25.12"
+  },
+  "private": true
+}
