@@ -1,0 +1,222 @@
+{
+  "man": {
+    "center": 683,
+    "bottom": 760,
+    "parts": {
+      "head": {
+        "file": "man_head.png",
+        "bbox": [
+          601,
+          26,
+          772,
+          208
+        ],
+        "pivot": [
+          683,
+          188
+        ]
+      },
+      "body": {
+        "file": "man_body.png",
+        "bbox": [
+          587,
+          151,
+          788,
+          456
+        ],
+        "pivot": [
+          683,
+          425
+        ]
+      },
+      "upper_l": {
+        "file": "man_upper_l.png",
+        "bbox": [
+          512,
+          187,
+          629,
+          344
+        ],
+        "pivot": [
+          606,
+          213
+        ]
+      },
+      "lower_l": {
+        "file": "man_lower_l.png",
+        "bbox": [
+          452,
+          307,
+          559,
+          450
+        ],
+        "pivot": [
+          532,
+          324
+        ]
+      },
+      "upper_r": {
+        "file": "man_upper_r.png",
+        "bbox": [
+          738,
+          186,
+          860,
+          343
+        ],
+        "pivot": [
+          761,
+          213
+        ]
+      },
+      "lower_r": {
+        "file": "man_lower_r.png",
+        "bbox": [
+          814,
+          304,
+          924,
+          450
+        ],
+        "pivot": [
+          842,
+          324
+        ]
+      },
+      "leg_l": {
+        "file": "man_leg_l.png",
+        "bbox": [
+          554,
+          410,
+          698,
+          760
+        ],
+        "pivot": [
+          641,
+          432
+        ]
+      },
+      "leg_r": {
+        "file": "man_leg_r.png",
+        "bbox": [
+          679,
+          410,
+          822,
+          760
+        ],
+        "pivot": [
+          726,
+          432
+        ]
+      }
+    }
+  },
+  "woman": {
+    "center": 688,
+    "bottom": 760,
+    "parts": {
+      "head": {
+        "file": "woman_head.png",
+        "bbox": [
+          621,
+          10,
+          758,
+          216
+        ],
+        "pivot": [
+          688,
+          190
+        ]
+      },
+      "body": {
+        "file": "woman_body.png",
+        "bbox": [
+          581,
+          160,
+          797,
+          460
+        ],
+        "pivot": [
+          688,
+          425
+        ]
+      },
+      "upper_l": {
+        "file": "woman_upper_l.png",
+        "bbox": [
+          518,
+          206,
+          623,
+          350
+        ],
+        "pivot": [
+          602,
+          215
+        ]
+      },
+      "lower_l": {
+        "file": "woman_lower_l.png",
+        "bbox": [
+          438,
+          319,
+          561,
+          434
+        ],
+        "pivot": [
+          530,
+          330
+        ]
+      },
+      "upper_r": {
+        "file": "woman_upper_r.png",
+        "bbox": [
+          749,
+          204,
+          864,
+          350
+        ],
+        "pivot": [
+          775,
+          215
+        ]
+      },
+      "lower_r": {
+        "file": "woman_lower_r.png",
+        "bbox": [
+          827,
+          320,
+          944,
+          434
+        ],
+        "pivot": [
+          856,
+          330
+        ]
+      },
+      "leg_l": {
+        "file": "woman_leg_l.png",
+        "bbox": [
+          486,
+          412,
+          693,
+          760
+        ],
+        "pivot": [
+          641,
+          432
+        ]
+      },
+      "leg_r": {
+        "file": "woman_leg_r.png",
+        "bbox": [
+          683,
+          412,
+          894,
+          760
+        ],
+        "pivot": [
+          735,
+          432
+        ]
+      }
+    }
+  }
+}
