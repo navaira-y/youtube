@@ -5,7 +5,10 @@
   "dependencies": {
     "@motion-canvas/2d": "3.17.2",
     "@motion-canvas/core": "3.17.2",
-    "esbuild": "0.25.12"
+    "@motion-canvas/player": "3.17.2",
+    "@sparticuz/chromium": "158.0.1",
+    "esbuild": "0.25.12",
+    "puppeteer-core": "26.3.0"
   },
   "private": true
 }
