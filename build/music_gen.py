@@ -21,8 +21,9 @@ def save(name, x, gain=0.9):
 def t_axis(dur): return np.arange(int(dur*SR)) / SR
 
 def env_ad(n, a=0.01, d=0.5):
-    e = np.ones(n)
-    na = max(1, int(a*SR)); nd = max(1, int(d*SR))
+    e = np.ones(max(1, n))
+    na = min(max(1, int(a*SR)), max(1, n // 2))
+    nd = min(max(1, int(d*SR)), max(1, n - na))
     e[:na] = np.linspace(0, 1, na)
     e[-nd:] *= np.linspace(1, 0, nd)
     return e
