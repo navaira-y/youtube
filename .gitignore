@@ -1,0 +1,4 @@
+build/pylibs/
+build/work/
+build/fonts/*.tgz
+ex_*/
